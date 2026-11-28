@@ -4,7 +4,7 @@ export default function SlideVisual({ visualType }) {
   if (visualType === 'memory') {
     return (
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         border: '1.5px solid var(--border-light)',
         borderRadius: 'var(--radius-md)',
         padding: '16px 20px',
@@ -28,7 +28,7 @@ export default function SlideVisual({ visualType }) {
               {['ptr 0x1', 'ptr 0x8', 'ptr 0x4', 'ptr 0x9'].map((p, i) => (
                 <div key={i} style={{
                   padding: '6px 8px',
-                  backgroundColor: '#ffffff',
+                  backgroundColor: 'var(--paper)',
                   border: '1px dashed var(--accent-orange)',
                   borderRadius: '4px',
                   fontSize: '11px',
@@ -43,10 +43,10 @@ export default function SlideVisual({ visualType }) {
               {['4.0 (24B)', '3.4 (24B)', '3.0 (24B)', '4.1 (24B)'].map((o, i) => (
                 <div key={i} style={{
                   padding: '4px 6px',
-                  backgroundColor: '#ffffff',
+                  backgroundColor: 'var(--paper)',
                   border: '1px solid var(--border-medium)',
                   borderRadius: '4px',
-                  fontSize: '10px',
+                  fontSize: '11.5px',
                   color: 'var(--text-muted)'
                 }}>
                   {o}
@@ -54,7 +54,7 @@ export default function SlideVisual({ visualType }) {
               ))}
             </div>
             <div style={{ fontSize: '11px', color: 'var(--accent-orange-text)', marginTop: '8px' }}>
-              ❌ Scattered memory pointers = CPU cache misses = Slow for maths
+              Scattered memory pointers = CPU cache misses = Slow for maths
             </div>
           </div>
 
@@ -80,7 +80,7 @@ export default function SlideVisual({ visualType }) {
                   flex: 1,
                   padding: '10px 4px',
                   textAlign: 'center',
-                  backgroundColor: i % 2 === 0 ? '#ffffff' : '#f1f5f9',
+                  backgroundColor: i % 2 === 0 ? 'var(--paper)' : 'var(--paper-2)',
                   borderRight: i < 5 ? '1px solid var(--primary-blue-border)' : 'none',
                   fontSize: '12px',
                   fontWeight: '800',
@@ -92,7 +92,7 @@ export default function SlideVisual({ visualType }) {
               ))}
             </div>
             <div style={{ fontSize: '11px', color: 'var(--primary-blue-text)' }}>
-              ✅ Contiguous 8-byte float64 in L1/L2 cache = Blazing fast SIMD vectorisation
+              Contiguous 8-byte float64 in L1/L2 cache = Blazing fast SIMD vectorisation
             </div>
           </div>
         </div>
@@ -103,7 +103,7 @@ export default function SlideVisual({ visualType }) {
   if (visualType === 'slicing') {
     return (
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         border: '1.5px solid var(--border-light)',
         borderRadius: 'var(--radius-md)',
         padding: '16px 20px',
@@ -120,9 +120,9 @@ export default function SlideVisual({ visualType }) {
             border: '1.5px solid var(--accent-orange-border)'
           }}>
             <div style={{ fontSize: '12px', fontWeight: '800', color: 'var(--accent-orange-text)', marginBottom: '6px' }}>
-              ⚠️ The Slicing Trap (Memory View)
+              The Slicing Trap (Memory View)
             </div>
-            <pre style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: '#0f172a', margin: 0 }}>
+            <pre style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--ink)', margin: 0 }}>
 {`s = exp6[:3]       # Creates a VIEW, NOT a copy
 s[0] = 999
 print(exp6[0])     # Prints 999! (ORIGINAL MUTATED!)`}
@@ -139,9 +139,9 @@ print(exp6[0])     # Prints 999! (ORIGINAL MUTATED!)`}
             border: '1.5px solid var(--accent-green-border)'
           }}>
             <div style={{ fontSize: '12px', fontWeight: '800', color: 'var(--accent-green-text)', marginBottom: '6px' }}>
-              ✅ Safe Independent Copy
+              Safe Independent Copy
             </div>
-            <pre style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: '#0f172a', margin: 0 }}>
+            <pre style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--ink)', margin: 0 }}>
 {`safe = exp6[:3].copy()  # Allocates fresh memory
 safe[0] = 999
 print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
@@ -158,7 +158,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
   if (visualType === 'mask') {
     return (
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         border: '1.5px solid var(--border-light)',
         borderRadius: 'var(--radius-md)',
         padding: '16px 20px',
@@ -217,7 +217,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
   if (visualType === 'axis') {
     return (
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         border: '1.5px solid var(--border-light)',
         borderRadius: 'var(--radius-md)',
         padding: '16px 20px',
@@ -260,7 +260,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
               border: '1px solid var(--primary-blue-border)'
             }}>
               <div style={{ fontSize: '12px', fontWeight: '800', color: 'var(--primary-blue-text)' }}>
-                ⬇️ `axis=0` (Downwards): Squashes Rows
+                `axis=0` (Downwards): Squashes Rows
               </div>
               <div style={{ fontSize: '11px', color: 'var(--primary-blue-text)' }}>
                 Produces 1 summary per feature column (e.g. column averages).
@@ -274,7 +274,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
               border: '1px solid var(--accent-green-border)'
             }}>
               <div style={{ fontSize: '12px', fontWeight: '800', color: 'var(--accent-green-text)' }}>
-                ➡️ `axis=1` (Across): Squashes Columns
+                `axis=1` (Across): Squashes Columns
               </div>
               <div style={{ fontSize: '11px', color: 'var(--accent-green-text)' }}>
                 Produces 1 summary per employee row.
@@ -289,7 +289,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
   if (visualType === 'broadcasting') {
     return (
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         border: '1.5px solid var(--border-light)',
         borderRadius: 'var(--radius-md)',
         padding: '16px 20px',
@@ -333,7 +333,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
   if (visualType === 'matrixMath') {
     return (
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         border: '1.5px solid var(--border-light)',
         borderRadius: 'var(--radius-md)',
         padding: '16px 20px',
@@ -367,7 +367,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
   if (visualType === 'regressionLine') {
     return (
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         border: '1.5px solid var(--border-light)',
         borderRadius: 'var(--radius-md)',
         padding: '16px 20px',
@@ -438,7 +438,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
   if (visualType === 'lossBowl') {
     return (
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         border: '1.5px solid var(--border-light)',
         borderRadius: 'var(--radius-md)',
         padding: '16px 20px',
@@ -460,10 +460,10 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
               MSE = Mean of (Actual - Predicted)²
             </div>
             <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '4px' }}>
-              • High points = Large mistakes (bad parameters)<br/>
-              • Bowl bottom = Least squares optimal line (m=1.88, c=53.2)<br/>
-              • Normal Equation jumps straight to bottom in 1 step<br/>
-              • Gradient Descent walks downhill step-by-step
+              High points = Large mistakes (bad parameters)<br/>
+              Bowl bottom = Least squares optimal line (m=1.88, c=53.2)<br/>
+              Normal Equation jumps straight to bottom in 1 step<br/>
+              Gradient Descent walks downhill step-by-step
             </div>
           </div>
           <div style={{
@@ -471,10 +471,10 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
             textAlign: 'center',
             padding: '10px 20px',
             borderRadius: '8px',
-            backgroundColor: '#ffffff',
+            backgroundColor: 'var(--paper)',
             border: '1px solid var(--border-light)'
           }}>
-            🥣 ↘ 🎯
+            Bowls feed targets
           </div>
         </div>
       </div>
@@ -484,7 +484,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
   if (visualType === 'gradientDescent') {
     return (
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         border: '1.5px solid var(--border-light)',
         borderRadius: 'var(--radius-md)',
         padding: '16px 20px',
@@ -520,7 +520,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
   if (visualType === 'correlationRanking') {
     return (
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         border: '1.5px solid var(--border-light)',
         borderRadius: 'var(--radius-md)',
         padding: '16px 20px',
@@ -560,7 +560,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
   if (visualType === 'designMatrix') {
     return (
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         border: '1.5px solid var(--border-light)',
         borderRadius: 'var(--radius-md)',
         padding: '16px 20px',
@@ -570,8 +570,8 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
           Design Matrix Structure: `X = np.column_stack([np.ones(n), F])`
         </div>
         <div style={{
-          backgroundColor: '#0f172a',
-          color: '#f8fafc',
+          backgroundColor: 'var(--ink)',
+          color: 'var(--paper)',
           padding: '12px 16px',
           borderRadius: 'var(--radius-sm)',
           fontFamily: 'var(--font-mono)',
@@ -582,8 +582,8 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
           <div>// Shape: (5,838 rows x 10 columns)</div>
           <div>[ [ 1.0,  exp,  train,  complexity,  ai,  rework,  absent,  team,  meetings,  blockers ],</div>
           <div>  [ 1.0,  4.0,   12.3,         3.5,   0,       3,       1,     6,      19.2,       5.6 ],</div>
-          <div>  [ 1.0,  3.4,    5.0,         3.1,   0,       5,       1,     4,      16.0,       8.4 ], ... ]</div>
-          <div style={{ color: '#94a3b8', marginTop: '4px' }}>
+          <div>  [ 1.0,  3.4,    5.0,         3.1,   0,       5,       1,     4,      16.0,       8.4 ], … ]</div>
+          <div style={{ color: 'var(--ink-4)', marginTop: '4px' }}>
             ↑ Leading column of 1.0 carries the Intercept (76.57) automatically!
           </div>
         </div>
@@ -594,7 +594,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
   if (visualType === 'standardisedRanking') {
     return (
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         border: '1.5px solid var(--border-light)',
         borderRadius: 'var(--radius-md)',
         padding: '16px 20px',
@@ -633,7 +633,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
   if (visualType === 'dropOne') {
     return (
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         border: '1.5px solid var(--border-light)',
         borderRadius: 'var(--radius-md)',
         padding: '16px 20px',
@@ -667,7 +667,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
   if (visualType === 'luckCheck') {
     return (
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         border: '1.5px solid var(--border-light)',
         borderRadius: 'var(--radius-md)',
         padding: '16px 20px',
@@ -677,7 +677,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
           Bootstrap Luck Check: 95% Confidence Intervals
         </div>
         <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '10px' }}>
-          Team Size interval [-0.08, +0.02] crosses 0 → Effect may be pure luck!
+          Team Size interval [-0.08, +0.02] crosses zero, so the effect may be luck may be pure luck!
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
           {[
@@ -692,7 +692,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
             <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', padding: '4px 8px', borderRadius: '4px', backgroundColor: item.robust ? 'var(--bg-card-subtle)' : 'var(--accent-orange-light)' }}>
               <span style={{ fontWeight: '600' }}>{item.f}</span>
               <span style={{ fontFamily: 'var(--font-mono)', fontWeight: '700', color: item.robust ? 'var(--accent-green-text)' : 'var(--accent-orange-text)' }}>
-                {item.range} {item.robust ? '✅ Statistically Real' : '❌ Crosses 0 (Luck)'}
+                {item.range} {item.robust ? 'Statistically Real' : 'Crosses 0 (Luck)'}
               </span>
             </div>
           ))}
@@ -704,7 +704,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
   if (visualType === 'assumptions') {
     return (
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         border: '1.5px solid var(--border-light)',
         borderRadius: 'var(--radius-md)',
         padding: '16px 20px',
@@ -738,21 +738,21 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
   if (visualType === 'timeSplit') {
     return (
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         border: '1.5px solid var(--border-light)',
         borderRadius: 'var(--radius-md)',
         padding: '16px 20px',
         margin: '14px 0'
       }}>
         <div style={{ fontSize: '13px', fontWeight: '800', color: 'var(--text-main)', marginBottom: '8px' }}>
-          Honest Time Split: Train on Months 1–18, Test on Months 19–24
+          Honest Time Split: Train on Months 1 to 18, test on months 19 to 24
         </div>
         <div style={{ display: 'flex', gap: '8px', marginBottom: '8px' }}>
-          <div style={{ flex: 18, height: '24px', backgroundColor: 'var(--primary-blue)', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '11px', fontWeight: '700' }}>
-            Months 1–18 (4,385 Train Records)
+          <div style={{ flex: 18, height: '24px', backgroundColor: 'var(--primary-blue)', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--paper)', fontSize: '11px', fontWeight: '700' }}>
+            Months 1 to 18, 4,385 training records
           </div>
-          <div style={{ flex: 6, height: '24px', backgroundColor: 'var(--accent-green)', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '11px', fontWeight: '700' }}>
-            Months 19–24 (1,453 Test)
+          <div style={{ flex: 6, height: '24px', backgroundColor: 'var(--accent-green)', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--paper)', fontSize: '11px', fontWeight: '700' }}>
+            Months 19 to 24, 1,453 test records
           </div>
         </div>
         <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
@@ -765,7 +765,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
   if (visualType === 'polyfit') {
     return (
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         border: '1.5px solid var(--border-light)',
         borderRadius: 'var(--radius-md)',
         padding: '16px 20px',
@@ -803,7 +803,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
   if (visualType === 'ridge') {
     return (
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         border: '1.5px solid var(--border-light)',
         borderRadius: 'var(--radius-md)',
         padding: '16px 20px',
@@ -813,8 +813,8 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
           Ridge Regularisation: Shrinking Large Weights
         </div>
         <div style={{
-          backgroundColor: '#0f172a',
-          color: '#f8fafc',
+          backgroundColor: 'var(--ink)',
+          color: 'var(--paper)',
           padding: '10px 14px',
           borderRadius: 'var(--radius-sm)',
           fontFamily: 'var(--font-mono)',
@@ -822,8 +822,8 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
           lineHeight: '1.6'
         }}>
           <div>Lambda 0:     [62.39, 4.35, 1.67, -3.13, 2.26, -2.31, -2.77, -0.07]</div>
-          <div style={{ color: '#34d399' }}>Lambda 1000:  [62.39, 3.60, 1.44, -2.49, 1.98, -2.32, -2.36, -0.05]</div>
-          <div style={{ color: '#fb923c' }}>Lambda 10000: [62.39, 1.54, 0.65, -0.96, 0.93, -1.39, -1.02, +0.01]</div>
+          <div style={{ color: 'var(--good)' }}>Lambda 1000:  [62.39, 3.60, 1.44, -2.49, 1.98, -2.32, -2.36, -0.05]</div>
+          <div style={{ color: 'var(--warn)' }}>Lambda 10000: [62.39, 1.54, 0.65, -0.96, 0.93, -1.39, -1.02, +0.01]</div>
         </div>
       </div>
     );
@@ -832,7 +832,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
   if (visualType === 'responsibleUse') {
     return (
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         border: '1.5px solid var(--border-light)',
         borderRadius: 'var(--radius-md)',
         padding: '16px 20px',
@@ -844,23 +844,23 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', fontSize: '12px' }}>
           <div style={{ padding: '10px', borderRadius: 'var(--radius-sm)', backgroundColor: 'var(--accent-green-light)', border: '1px solid var(--accent-green-border)' }}>
             <div style={{ fontWeight: '800', color: 'var(--accent-green-text)', marginBottom: '4px' }}>
-              ✅ Good Managerial Use: Support &amp; Unblock
+              Good Managerial Use: Support &amp; Unblock
             </div>
             <div style={{ color: 'var(--accent-green-text)' }}>
-              • Identify team training needs<br/>
-              • Roll out AI assistant to remove friction<br/>
-              • Balance task complexity equitably
+              Identify team training needs<br/>
+              Roll out AI assistant to remove friction<br/>
+              Balance task complexity equitably
             </div>
           </div>
 
           <div style={{ padding: '10px', borderRadius: 'var(--radius-sm)', backgroundColor: 'var(--accent-orange-light)', border: '1px solid var(--accent-orange-border)' }}>
             <div style={{ fontWeight: '800', color: 'var(--accent-orange-text)', marginBottom: '4px' }}>
-              ❌ Unethical Use: Ranking &amp; Penalising
+              Unethical Use: Ranking &amp; Penalising
             </div>
             <div style={{ color: 'var(--accent-orange-text)' }}>
-              • Automated appraisals or pay cuts<br/>
-              • Ignoring personal illness or team disruptions<br/>
-              • Treating simulated regressions as absolute truth
+              Automated appraisals or pay cuts<br/>
+              Ignoring personal illness or team disruptions<br/>
+              Treating simulated regressions as absolute truth
             </div>
           </div>
         </div>
@@ -871,7 +871,7 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
   if (visualType === 'precisionComparison') {
     return (
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         border: '1.5px solid var(--border-light)',
         borderRadius: 'var(--radius-md)',
         padding: '16px 20px',
@@ -884,12 +884,12 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px', fontSize: '12px' }}>
           <div style={{ padding: '12px', borderRadius: 'var(--radius-sm)', backgroundColor: 'var(--primary-blue-light)', border: '1px solid var(--primary-blue-border)' }}>
             <div style={{ fontWeight: '800', color: 'var(--primary-blue-text)', marginBottom: '6px' }}>
-              📊 7 Core Technical Features (Baseline)
+              7 Core Technical Features (Baseline)
             </div>
             <div style={{ color: 'var(--text-main)', lineHeight: '1.5', marginBottom: '8px' }}>
-              • Experience (+1.87), Training (+0.56)<br/>
-              • Complexity (-4.34), AI Assistant (+5.61)<br/>
-              • Rework (-1.41), Absences (-2.75), Team (-0.03)
+              Experience (+1.87), Training (+0.56)<br/>
+              Complexity (-4.34), AI Assistant (+5.61)<br/>
+              Rework (-1.41), Absences (-2.75), Team (-0.03)
             </div>
             <div style={{ fontSize: '11px', fontWeight: '700', color: 'var(--primary-blue-text)', borderTop: '1px solid var(--primary-blue-border)', paddingTop: '6px' }}>
               R² = 0.658 | RMSE = 5.33 pts (Leaves 34.2% friction unexplained)
@@ -898,12 +898,12 @@ print(exp6[0])          # Prints 4.0 (ORIGINAL SAFE!)`}
 
           <div style={{ padding: '12px', borderRadius: 'var(--radius-sm)', backgroundColor: 'var(--accent-green-light)', border: '1px solid var(--accent-green-border)' }}>
             <div style={{ fontWeight: '800', color: 'var(--accent-green-text)', marginBottom: '6px' }}>
-              🎯 9-Feature Precision Model (+ Friction Levers)
+              9-feature precision model (with friction levers)
             </div>
             <div style={{ color: 'var(--text-main)', lineHeight: '1.5', marginBottom: '8px' }}>
-              • All 7 Core Features<br/>
-              • <strong>+ Meeting Overhead</strong> (-0.32 pts/hr)<br/>
-              • <strong>+ Blocker Delays</strong> (-0.45 pts/hr)
+              All 7 Core Features<br/>
+              <strong>+ Meeting Overhead</strong> (-0.32 pts/hr)<br/>
+              <strong>+ Blocker Delays</strong> (-0.45 pts/hr)
             </div>
             <div style={{ fontSize: '11px', fontWeight: '700', color: 'var(--accent-green-text)', borderTop: '1px solid var(--accent-green-border)', paddingTop: '6px' }}>
               R² = 0.755 | RMSE = 4.45 pts (-16% Error, Gold Standard Met!)

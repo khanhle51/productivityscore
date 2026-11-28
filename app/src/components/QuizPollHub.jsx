@@ -90,7 +90,7 @@ export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
       {/* HEADER BANNER WITH SCORE & MASTERY METRICS                      */}
       {/* ============================================================== */}
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         borderRadius: 'var(--radius-lg)',
         border: '1px solid var(--border-light)',
         padding: '24px 28px',
@@ -108,7 +108,7 @@ export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
               <HelpCircle size={13} /> Curriculum Assessment Hub
             </span>
             <span className="badge badge-green">
-              23 Slides • 115 Curated Questions &amp; Polls
+              23 slides, 115 curated questions and polls
             </span>
             {facilitatorMode && (
               <span className="badge badge-orange" style={{ fontWeight: '800' }}>
@@ -130,18 +130,18 @@ export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
           alignItems: 'center',
           gap: '16px',
           padding: '16px 20px',
-          backgroundColor: '#f8fafc',
+          backgroundColor: 'var(--paper)',
           borderRadius: 'var(--radius-md)',
-          border: '1px solid #e2e8f0'
+          border: '1px solid var(--rule)'
         }}>
           <div>
-            <div style={{ fontSize: '11px', fontWeight: '700', color: '#64748b', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '12.5px', fontWeight: '500', color: 'var(--ink-3)' }}>
               Mastery Score
             </div>
-            <div style={{ fontSize: '22px', fontWeight: '800', color: '#1d4ed8', lineHeight: '1.2' }}>
-              {correctCount} / {answeredCount} <span style={{ fontSize: '13px', fontWeight: '600', color: '#64748b' }}>Correct</span>
+            <div style={{ fontSize: '22px', fontWeight: '800', color: 'var(--cobalt)', lineHeight: '1.2' }}>
+              {correctCount} / {answeredCount} <span style={{ fontSize: '13px', fontWeight: '600', color: 'var(--ink-3)' }}>Correct</span>
             </div>
-            <div style={{ fontSize: '11px', color: '#059669', fontWeight: '600' }}>
+            <div style={{ fontSize: '11px', color: 'var(--good)', fontWeight: '600' }}>
               {scorePercent}% Accuracy ({answeredCount} answered)
             </div>
           </div>
@@ -164,7 +164,7 @@ export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
       {/* FILTER & SLIDE SELECTOR CONTROLS                                */}
       {/* ============================================================== */}
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         borderRadius: 'var(--radius-md)',
         border: '1px solid var(--border-light)',
         padding: '16px 20px',
@@ -177,7 +177,7 @@ export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
         {/* Row 1: Category Filter Tabs */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '12px', fontWeight: '700', color: '#475569', display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <span style={{ fontSize: '12px', fontWeight: '700', color: 'var(--ink-2)', display: 'flex', alignItems: 'center', gap: '4px' }}>
               <Filter size={13} /> View:
             </span>
             <button
@@ -206,14 +206,14 @@ export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
               className={`btn btn-sm ${activeTypeFilter === 'assignments' ? 'btn-primary' : 'btn-outline'}`}
               style={{ padding: '4px 12px', fontSize: '12px' }}
             >
-              <Award size={13} /> Take-Home Assignments Rubric (100 Marks)
+              <Award size={13} /> Assignments, 100 marks
             </button>
           </div>
 
           {/* Slide Dropdown Selector */}
           {activeTypeFilter !== 'assignments' && (
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ fontSize: '12px', fontWeight: '700', color: '#475569' }}>
+              <span style={{ fontSize: '12px', fontWeight: '700', color: 'var(--ink-2)' }}>
                 Filter by Slide:
               </span>
               <select
@@ -222,16 +222,16 @@ export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
                 style={{
                   padding: '6px 12px',
                   borderRadius: '6px',
-                  border: '1px solid #cbd5e1',
-                  backgroundColor: '#ffffff',
+                  border: '1px solid var(--rule-2)',
+                  backgroundColor: 'var(--paper)',
                   fontSize: '12px',
                   fontWeight: '600',
-                  color: '#1e293b',
+                  color: 'var(--ink)',
                   outline: 'none',
                   cursor: 'pointer'
                 }}
               >
-                <option value="all">🌟 All 23 Slides (115 Questions)</option>
+                <option value="all">All 23 Slides (115 Questions)</option>
                 {SLIDES.map((s, idx) => (
                   <option key={s.id} value={idx}>
                     Slide {s.id}: {s.title} ({s.curatedQuestions?.length || 5} checks)
@@ -250,7 +250,7 @@ export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
             gap: '6px',
             overflowX: 'auto',
             paddingBottom: '4px',
-            borderTop: '1px solid #f1f5f9',
+            borderTop: '1px solid var(--paper-2)',
             paddingTop: '10px'
           }}>
             <button
@@ -258,9 +258,9 @@ export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
               style={{
                 padding: '4px 10px',
                 borderRadius: '14px',
-                border: selectedSlide === 'all' ? '1.5px solid #2563eb' : '1px solid #cbd5e1',
-                backgroundColor: selectedSlide === 'all' ? '#eff6ff' : '#ffffff',
-                color: selectedSlide === 'all' ? '#1d4ed8' : '#475569',
+                border: selectedSlide === 'all' ? '1.5px solid var(--cobalt)' : '1px solid var(--rule-2)',
+                backgroundColor: selectedSlide === 'all' ? 'var(--cobalt-wash)' : 'var(--paper)',
+                color: selectedSlide === 'all' ? 'var(--cobalt)' : 'var(--ink-2)',
                 fontSize: '11px',
                 fontWeight: '700',
                 cursor: 'pointer',
@@ -277,9 +277,9 @@ export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
                 style={{
                   padding: '4px 10px',
                   borderRadius: '14px',
-                  border: selectedSlide === String(idx) ? '1.5px solid #2563eb' : '1px solid #cbd5e1',
-                  backgroundColor: selectedSlide === String(idx) ? '#eff6ff' : '#ffffff',
-                  color: selectedSlide === String(idx) ? '#1d4ed8' : '#475569',
+                  border: selectedSlide === String(idx) ? '1.5px solid var(--cobalt)' : '1px solid var(--rule-2)',
+                  backgroundColor: selectedSlide === String(idx) ? 'var(--cobalt-wash)' : 'var(--paper)',
+                  color: selectedSlide === String(idx) ? 'var(--cobalt)' : 'var(--ink-2)',
                   fontSize: '11px',
                   fontWeight: '700',
                   cursor: 'pointer',
@@ -304,10 +304,7 @@ export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
             <div key={assignment.id} className="card" style={{ padding: '24px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', borderBottom: '2px solid var(--primary-blue-light)', paddingBottom: '10px' }}>
                 <div>
-                  <span className="badge badge-blue" style={{ marginBottom: '6px' }}>
-                    {assignment.marks} Total Marks
-                  </span>
-                  <h2 style={{ fontSize: '20px', fontWeight: '800', color: 'var(--text-main)', margin: '4px 0' }}>
+                                    <h2 style={{ fontSize: '20px', fontWeight: '800', color: 'var(--text-main)', margin: '4px 0' }}>
                     {assignment.title}
                   </h2>
                 </div>
@@ -326,8 +323,8 @@ export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
                   <div key={task.num} style={{
                     padding: '16px',
                     borderRadius: 'var(--radius-md)',
-                    border: '1px solid #e2e8f0',
-                    backgroundColor: '#f8fafc'
+                    border: '1px solid var(--rule)',
+                    backgroundColor: 'var(--paper)'
                   }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
                       <span style={{ fontWeight: '800', fontSize: '14px', color: 'var(--text-main)' }}>
@@ -335,7 +332,7 @@ export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
                       </span>
                     </div>
 
-                    <p style={{ fontSize: '13px', color: '#475569', lineHeight: '1.5', margin: '4px 0 10px 0' }}>
+                    <p style={{ fontSize: '13px', color: 'var(--ink-2)', lineHeight: '1.5', margin: '4px 0 10px 0' }}>
                       {task.desc}
                     </p>
 
@@ -344,10 +341,10 @@ export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
                         marginTop: '10px',
                         padding: '10px 14px',
                         borderRadius: '6px',
-                        backgroundColor: '#eff6ff',
-                        border: '1px solid #bfdbfe',
+                        backgroundColor: 'var(--cobalt-wash)',
+                        border: '1px solid var(--cobalt-edge)',
                         fontSize: '12px',
-                        color: '#1e40af'
+                        color: 'var(--cobalt-hover)'
                       }}>
                         <strong>Grading Benchmark / Solution:</strong> {task.solution}
                       </div>
@@ -363,8 +360,8 @@ export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {selectedSlide !== 'all' && (
             <div style={{
-              backgroundColor: '#eff6ff',
-              border: '1px solid #bfdbfe',
+              backgroundColor: 'var(--cobalt-wash)',
+              border: '1px solid var(--cobalt-edge)',
               padding: '12px 18px',
               borderRadius: '8px',
               display: 'flex',
@@ -373,23 +370,23 @@ export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
               marginBottom: '6px'
             }}>
               <div>
-                <span style={{ fontSize: '11px', fontWeight: '800', color: '#2563eb', textTransform: 'uppercase' }}>
+                <span style={{ fontSize: '12.5px', fontWeight: '500', color: 'var(--cobalt)' }}>
                   Active Slide Focus
                 </span>
-                <h3 style={{ fontSize: '16px', fontWeight: '800', color: '#1e3a8a', margin: '2px 0 0 0' }}>
+                <h3 style={{ fontSize: '16px', fontWeight: '800', color: 'var(--cobalt-text)', margin: '2px 0 0 0' }}>
                   Slide {SLIDES[parseInt(selectedSlide, 10)].id}: {SLIDES[parseInt(selectedSlide, 10)].title}
                 </h3>
               </div>
               <button
                 onClick={() => setSelectedSlide('all')}
                 style={{
-                  background: '#ffffff',
-                  border: '1px solid #93c5fd',
+                  background: 'var(--paper)',
+                  border: '1px solid var(--cobalt-edge)',
                   padding: '4px 10px',
                   borderRadius: '6px',
                   fontSize: '11px',
                   fontWeight: '700',
-                  color: '#1d4ed8',
+                  color: 'var(--cobalt)',
                   cursor: 'pointer'
                 }}
               >
@@ -402,16 +399,16 @@ export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
             <div style={{
               textAlign: 'center',
               padding: '60px 20px',
-              backgroundColor: '#ffffff',
+              backgroundColor: 'var(--paper)',
               borderRadius: 'var(--radius-lg)',
               border: '1px solid var(--border-light)'
             }}>
-              <HelpCircle size={40} color="#94a3b8" style={{ marginBottom: '12px' }} />
+              <HelpCircle size={40} color="var(--ink-4)" style={{ marginBottom: '12px' }} />
               <h3 style={{ fontSize: '16px', fontWeight: '800', color: 'var(--text-main)' }}>
                 No questions match your filter
               </h3>
               <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
-                Try selecting "All Slides" or clearing the type filter.
+                Try selecting “All slides” or clearing the type filter.
               </p>
             </div>
           ) : (
@@ -423,11 +420,11 @@ export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
                     <span style={{
                       fontSize: '11px',
                       fontWeight: '800',
-                      color: '#2563eb',
-                      backgroundColor: '#eff6ff',
+                      color: 'var(--cobalt)',
+                      backgroundColor: 'var(--cobalt-wash)',
                       padding: '2px 8px',
                       borderRadius: '4px',
-                      border: '1px solid #bfdbfe'
+                      border: '1px solid var(--cobalt-edge)'
                     }}>
                       Slide {q.slideId}: {q.slideTitle}
                     </span>

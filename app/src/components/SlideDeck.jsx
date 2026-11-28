@@ -67,7 +67,7 @@ export default function SlideDeck({ facilitatorMode }) {
         alignItems: 'center',
         justifyContent: 'space-between',
         marginBottom: '16px',
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         padding: '12px 20px',
         borderRadius: 'var(--radius-lg)',
         border: '1px solid var(--border-light)',
@@ -78,7 +78,7 @@ export default function SlideDeck({ facilitatorMode }) {
             {currentSlide.badge}
           </span>
           <span style={{ fontSize: '13px', fontWeight: '700', color: 'var(--text-light)' }}>
-            Module {currentSlide.module} • Slide {currentSlideIndex + 1} of {totalSlides}
+            Module {currentSlide.module}, slide {currentSlideIndex + 1} of {totalSlides}
           </span>
         </div>
 
@@ -107,13 +107,13 @@ export default function SlideDeck({ facilitatorMode }) {
             onClick={() => setShowSpeakerNotes(!showSpeakerNotes)}
             className="btn btn-outline btn-sm"
             style={{
-              backgroundColor: showSpeakerNotes || facilitatorMode ? 'var(--primary-blue-light)' : '#ffffff',
+              backgroundColor: showSpeakerNotes || facilitatorMode ? 'var(--primary-blue-light)' : 'var(--paper)',
               color: showSpeakerNotes || facilitatorMode ? 'var(--primary-blue)' : 'var(--text-muted)',
               borderColor: showSpeakerNotes || facilitatorMode ? 'var(--primary-blue-border)' : 'var(--border-medium)'
             }}
           >
             <BookOpen size={14} />
-            <span>Facilitator Talking Points</span>
+            <span>Talking points</span>
           </button>
 
           <button
@@ -140,7 +140,7 @@ export default function SlideDeck({ facilitatorMode }) {
 
       {/* Main Slide Card */}
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         borderRadius: 'var(--radius-lg)',
         border: '1px solid var(--border-light)',
         boxShadow: 'var(--shadow-md)',
@@ -234,11 +234,11 @@ export default function SlideDeck({ facilitatorMode }) {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      backgroundColor: '#1e293b',
+                      backgroundColor: 'var(--ink)',
                       padding: '8px 16px',
                       borderTopLeftRadius: 'var(--radius-md)',
                       borderTopRightRadius: 'var(--radius-md)',
-                      color: '#94a3b8',
+                      color: 'var(--ink-4)',
                       fontSize: '12px',
                       fontWeight: '600'
                     }}>
@@ -248,7 +248,7 @@ export default function SlideDeck({ facilitatorMode }) {
                         style={{
                           background: 'transparent',
                           border: 'none',
-                          color: '#e2e8f0',
+                          color: 'var(--rule)',
                           cursor: 'pointer',
                           display: 'flex',
                           alignItems: 'center',
@@ -256,13 +256,13 @@ export default function SlideDeck({ facilitatorMode }) {
                           fontSize: '12px'
                         }}
                       >
-                        {copiedCode ? <Check size={14} color="#10b981" /> : <Copy size={14} />}
+                        {copiedCode ? <Check size={14} color="var(--good)" /> : <Copy size={14} />}
                         <span>{copiedCode ? 'Copied!' : 'Copy'}</span>
                       </button>
                     </div>
                     <pre style={{
-                      backgroundColor: '#0f172a',
-                      color: '#f8fafc',
+                      backgroundColor: 'var(--ink)',
+                      color: 'var(--paper)',
                       padding: '16px',
                       borderBottomLeftRadius: 'var(--radius-md)',
                       borderBottomRightRadius: 'var(--radius-md)',
@@ -287,7 +287,7 @@ export default function SlideDeck({ facilitatorMode }) {
                     border: '1px solid var(--border-medium)'
                   }}>
                     <div style={{ fontSize: '13.5px', fontWeight: '800', color: 'var(--text-main)', marginBottom: '8px' }}>
-                      💡 {block.title}
+                      {block.title}
                     </div>
                     <ul style={{ paddingLeft: '20px', fontSize: '13.5px', color: 'var(--text-muted)', lineHeight: '1.6', margin: 0 }}>
                       {block.steps.map((st, sidx) => (
@@ -349,10 +349,10 @@ export default function SlideDeck({ facilitatorMode }) {
           <div style={{
             marginTop: '28px',
             padding: '16px 20px',
-            backgroundColor: '#fffbeb',
-            border: '1.5px solid #fde68a',
+            backgroundColor: 'var(--warn-wash)',
+            border: '1.5px solid var(--warn-edge)',
             borderRadius: 'var(--radius-md)',
-            color: '#92400e',
+            color: 'var(--warn-text)',
             fontSize: '13px'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: '800', marginBottom: '6px' }}>
@@ -375,8 +375,8 @@ export default function SlideDeck({ facilitatorMode }) {
         color: 'var(--text-light)',
         fontSize: '12px'
       }}>
-        <span>💡 Tip: Use Left / Right arrow keys on your keyboard to navigate slides</span>
-        <span>NumPy Basics &amp; Linear Regression • Employee Productivity Score Predictor</span>
+        <span>Left and right arrow keys move between slides</span>
+        <span>NumPy basics and linear regression</span>
       </div>
     </div>
   );

@@ -94,7 +94,7 @@ export default function ClassroomWorkspace({ facilitatorMode, onNavigateToQuizze
                     flex: 1,
                     height: idx === currentSlideIndex ? '8px' : '5px',
                     borderRadius: '3px',
-                    backgroundColor: idx === currentSlideIndex ? 'var(--primary-blue)' : idx < currentSlideIndex ? '#93c5fd' : '#e2e8f0',
+                    backgroundColor: idx === currentSlideIndex ? 'var(--primary-blue)' : idx < currentSlideIndex ? 'var(--cobalt-edge)' : 'var(--rule)',
                     cursor: 'pointer',
                     transition: 'all 0.15s ease'
                   }}
@@ -178,7 +178,7 @@ export default function ClassroomWorkspace({ facilitatorMode, onNavigateToQuizze
                         border: '1px solid var(--border-medium)'
                       }}>
                         <div style={{ fontSize: '12px', fontWeight: '800', color: 'var(--text-main)', marginBottom: '6px' }}>
-                          💡 {block.title}
+                          {block.title}
                         </div>
                         <ul style={{ paddingLeft: '18px', fontSize: '12px', color: 'var(--text-muted)', lineHeight: '1.6', margin: 0 }}>
                           {block.steps.map((st, sidx) => (
@@ -213,16 +213,16 @@ export default function ClassroomWorkspace({ facilitatorMode, onNavigateToQuizze
                         borderRadius: 'var(--radius-md)',
                         overflow: 'hidden',
                         border: '1px solid var(--border-medium)',
-                        backgroundColor: '#0f172a',
+                        backgroundColor: 'var(--ink)',
                         marginTop: '4px'
                       }}>
                         <div style={{
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between',
-                          backgroundColor: '#1e293b',
+                          backgroundColor: 'var(--ink)',
                           padding: '6px 12px',
-                          color: '#94a3b8',
+                          color: 'var(--ink-4)',
                           fontSize: '11px',
                           fontWeight: '700'
                         }}>
@@ -236,20 +236,20 @@ export default function ClassroomWorkspace({ facilitatorMode, onNavigateToQuizze
                             className="btn btn-outline btn-sm"
                             style={{
                               padding: '2px 8px',
-                              fontSize: '10px',
+                              fontSize: '11.5px',
                               height: '22px',
                               display: 'flex',
                               alignItems: 'center',
                               gap: '4px',
-                              backgroundColor: copiedCodeIdx === idx ? '#065f46' : 'rgba(255,255,255,0.08)',
-                              borderColor: copiedCodeIdx === idx ? '#10b981' : 'rgba(255,255,255,0.2)',
-                              color: copiedCodeIdx === idx ? '#34d399' : '#e2e8f0'
+                              backgroundColor: copiedCodeIdx === idx ? 'var(--good-text)' : 'rgba(255,255,255,0.08)',
+                              borderColor: copiedCodeIdx === idx ? 'var(--good)' : 'rgba(255,255,255,0.2)',
+                              color: copiedCodeIdx === idx ? 'var(--good)' : 'var(--rule)'
                             }}
                             title="Copy Python code to clipboard"
                           >
                             {copiedCodeIdx === idx ? (
                               <>
-                                <Check size={10} color="#34d399" />
+                                <Check size={10} color="var(--good)" />
                                 <span>Copied!</span>
                               </>
                             ) : (
@@ -263,7 +263,7 @@ export default function ClassroomWorkspace({ facilitatorMode, onNavigateToQuizze
                         <pre style={{
                           margin: 0,
                           padding: '10px 12px',
-                          color: '#38bdf8',
+                          color: 'var(--cobalt-edge)',
                           fontSize: '11px',
                           lineHeight: '1.5',
                           overflowX: 'auto',
@@ -325,17 +325,17 @@ export default function ClassroomWorkspace({ facilitatorMode, onNavigateToQuizze
                       title="Open interactive quizzes & polls for this slide in the Quiz & Polls tab"
                     >
                       <HelpCircle size={13} />
-                      <span>Take Slide {currentSlideIndex + 1} Quiz ({currentSlide.curatedQuestions?.length || 5}) →</span>
+                      <span>Take Slide {currentSlideIndex + 1} Quiz ({currentSlide.curatedQuestions?.length || 5})</span>
                     </button>
                   )}
                   {onNavigateToNotebook && (
                     <button
                       onClick={onNavigateToNotebook}
                       style={{
-                        background: '#fef3c7',
-                        border: '1px solid #fde68a',
+                        background: 'var(--warn-wash)',
+                        border: '1px solid var(--warn-edge)',
                         borderRadius: '6px',
-                        color: '#92400e',
+                        color: 'var(--warn-text)',
                         fontSize: '11px',
                         fontWeight: '700',
                         padding: '5px 12px',
@@ -346,8 +346,8 @@ export default function ClassroomWorkspace({ facilitatorMode, onNavigateToQuizze
                       }}
                       title="Open dedicated Notebook Runner tab"
                     >
-                      <Terminal size={13} color="#d97706" />
-                      <span>Open in Notebook Runner →</span>
+                      <Terminal size={13} color="var(--warn)" />
+                      <span>Open in Notebook Runner</span>
                     </button>
                   )}
                   <span style={{ fontSize: '11px', color: 'var(--text-light)' }}>
@@ -360,11 +360,11 @@ export default function ClassroomWorkspace({ facilitatorMode, onNavigateToQuizze
                 <div style={{
                   marginTop: '10px',
                   padding: '10px 14px',
-                  backgroundColor: '#fffbeb',
+                  backgroundColor: 'var(--warn-wash)',
                   borderRadius: 'var(--radius-sm)',
-                  border: '1px solid #fde68a',
+                  border: '1px solid var(--warn-edge)',
                   fontSize: '12px',
-                  color: '#92400e',
+                  color: 'var(--warn-text)',
                   lineHeight: '1.5'
                 }}>
                   <strong>Facilitator Talking Points:</strong> {currentSlide.facilitatorNotes}
