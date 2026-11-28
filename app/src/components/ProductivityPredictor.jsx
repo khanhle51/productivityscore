@@ -128,7 +128,7 @@ export default function ProductivityPredictor() {
   const getCategory = (s) => {
     if (s >= 80) return { label: 'High Performer / Near Capacity', color: 'var(--accent-green)', badge: 'badge-green', icon: Award };
     if (s >= 65) return { label: 'Strong Month', color: 'var(--primary-blue)', badge: 'badge-blue', icon: CheckCircle2 };
-    if (s >= 50) return { label: 'Solid Baseline Month', color: '#475569', badge: 'badge-blue', icon: UserCheck };
+    if (s >= 50) return { label: 'Solid Baseline Month', color: 'var(--ink-2)', badge: 'badge-blue', icon: UserCheck };
     return { label: 'Needs Support / High Bottlenecks', color: 'var(--accent-orange)', badge: 'badge-orange', icon: AlertCircle };
   };
 
@@ -139,7 +139,7 @@ export default function ProductivityPredictor() {
     <div style={{ maxWidth: '1440px', margin: '0 auto', padding: '24px' }}>
       {/* Top Banner */}
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--paper)',
         borderRadius: 'var(--radius-lg)',
         border: '1px solid var(--border-light)',
         padding: '24px 28px',
@@ -175,36 +175,27 @@ export default function ProductivityPredictor() {
         <div style={{
           display: 'flex',
           alignItems: 'center',
-          gap: '20px',
-          padding: '12px 22px',
-          backgroundColor: '#f0fdf4',
+          gap: 'var(--space-xl)',
+          padding: 'var(--space-sm) var(--space-md)',
+          backgroundColor: 'var(--paper-2)',
           borderRadius: 'var(--radius-md)',
-          border: '1.5px solid #86efac',
-          boxShadow: 'var(--shadow-sm)'
+          border: '1px solid var(--rule)'
         }}>
           <div>
-            <div style={{ fontSize: '10px', fontWeight: '800', color: 'var(--text-light)', textTransform: 'uppercase' }}>
-              Model R² Score
-            </div>
-            <div style={{ fontSize: '20px', fontWeight: '900', color: 'var(--accent-green)' }}>
+            <div className="label">R² on held-out months</div>
+            <div className="stat-value tabular">
               0.755{' '}
-              <span style={{ fontSize: '11px', fontWeight: '700', color: '#15803d' }}>
-                ★ &gt;0.75 Target Reached! (75.5%)
-              </span>
+              <span className="stat-note">past the 0.75 target</span>
             </div>
           </div>
 
           <div style={{ width: '1px', height: '36px', backgroundColor: 'var(--border-medium)' }} />
 
           <div>
-            <div style={{ fontSize: '10px', fontWeight: '800', color: 'var(--text-light)', textTransform: 'uppercase' }}>
-              Model RMSE
-            </div>
-            <div style={{ fontSize: '20px', fontWeight: '900', color: 'var(--primary-blue)' }}>
+            <div className="label">RMSE, held-out months</div>
+            <div className="stat-value tabular">
               4.45{' '}
-              <span style={{ fontSize: '11px', fontWeight: '600', color: 'var(--text-light)' }}>
-                vs 9.1 Base (-16% error)
-              </span>
+              <span className="stat-note">against a 9.1 baseline</span>
             </div>
           </div>
         </div>
@@ -428,8 +419,8 @@ export default function ProductivityPredictor() {
               <div style={{
                 padding: '12px 14px',
                 borderRadius: 'var(--radius-md)',
-                backgroundColor: '#f8fafc',
-                border: '1.5px solid #cbd5e1'
+                backgroundColor: 'var(--paper)',
+                border: '1.5px solid var(--rule-2)'
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', fontWeight: '700', marginBottom: '4px' }}>
                   <span style={{ color: 'var(--text-main)' }}>8. Meeting Overhead &amp; Context-Switching</span>
@@ -444,7 +435,7 @@ export default function ProductivityPredictor() {
                   step="1" 
                   value={meetingHours} 
                   onChange={e => setMeetingHours(parseFloat(e.target.value))}
-                  style={{ width: '100%', accentColor: '#059669' }}
+                  style={{ width: '100%', accentColor: 'var(--good)' }}
                 />
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--text-light)' }}>
                   <span>0h (Deep Work Flow +5.1)</span>
@@ -457,8 +448,8 @@ export default function ProductivityPredictor() {
               <div style={{
                 padding: '12px 14px',
                 borderRadius: 'var(--radius-md)',
-                backgroundColor: '#f8fafc',
-                border: '1.5px solid #cbd5e1'
+                backgroundColor: 'var(--paper)',
+                border: '1.5px solid var(--rule-2)'
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', fontWeight: '700', marginBottom: '4px' }}>
                   <span style={{ color: 'var(--text-main)' }}>9. Blocker &amp; Dependency Delay Hours</span>
@@ -473,7 +464,7 @@ export default function ProductivityPredictor() {
                   step="1" 
                   value={blockerHours} 
                   onChange={e => setBlockerHours(parseFloat(e.target.value))}
-                  style={{ width: '100%', accentColor: '#ea580c' }}
+                  style={{ width: '100%', accentColor: 'var(--warn)' }}
                 />
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--text-light)' }}>
                   <span>0h (Instant PR Merges +4.5)</span>
@@ -489,7 +480,7 @@ export default function ProductivityPredictor() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
               <Zap size={16} color="var(--primary-blue)" />
               <h3 style={{ fontSize: '14px', fontWeight: '800', color: 'var(--text-main)' }}>
-                Interactive "What-If" Sensitivity Levers
+                Interactive “What-If” sensitivity Levers
               </h3>
             </div>
             <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '12px' }}>
@@ -504,10 +495,10 @@ export default function ProductivityPredictor() {
                 {hasAI ? 'Disable AI (-5.6 pts)' : 'Enable AI (+5.6 pts)'}
               </button>
               <button onClick={() => applyLever('rework')} className="btn btn-outline btn-sm">
-                -2 Rework Tickets (+2.8 pts)
+                Two fewer rework tickets
               </button>
               <button onClick={() => applyLever('absent')} className="btn btn-outline btn-sm">
-                -2 Absent Days (+5.5 pts)
+                Absence, two fewer days
               </button>
               <button onClick={() => applyLever('meeting')} className="btn btn-outline btn-sm">
                 -5h Meetings (+1.6 pts)
@@ -516,7 +507,7 @@ export default function ProductivityPredictor() {
                 -5h Blockers (+2.3 pts)
               </button>
               <button onClick={() => applyLever('team')} className="btn btn-outline btn-sm" style={{ opacity: 0.8 }}>
-                +4 Team Size (-0.1 pts) ❌ No Effect
+                Team four larger
               </button>
             </div>
           </div>
@@ -542,7 +533,7 @@ export default function ProductivityPredictor() {
 
             {/* Big Score Display */}
             <div style={{ textAlign: 'center', margin: '14px 0 10px' }}>
-              <div style={{ fontSize: '13px', fontWeight: '700', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+              <div style={{ fontSize: '12.5px', fontWeight: '500', color: 'var(--text-muted)' }}>
                 Predicted Productivity Score
               </div>
               <div style={{
@@ -587,7 +578,7 @@ export default function ProductivityPredictor() {
                 top: 0,
                 bottom: 0,
                 width: '2px',
-                backgroundColor: '#0f172a',
+                backgroundColor: 'var(--ink)',
                 zIndex: 2
               }} title="Overall Baseline Average: 62.4" />
             </div>
@@ -601,36 +592,36 @@ export default function ProductivityPredictor() {
             {/* Model Precision Comparison Card */}
             <div style={{
               padding: '14px',
-              backgroundColor: '#f0fdf4',
+              backgroundColor: 'var(--good-wash)',
               borderRadius: 'var(--radius-md)',
-              border: '1.5px solid #86efac',
+              border: '1.5px solid var(--good-edge)',
               marginBottom: '16px'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
                 <span style={{ fontSize: '12px', fontWeight: '800', color: 'var(--text-main)' }}>
-                  📊 Model Precision &amp; Explanatory Lift
+                  Model Precision &amp; Explanatory Lift
                 </span>
-                <span className="badge badge-green" style={{ fontSize: '10px' }}>
+                <span className="badge badge-green" style={{ fontSize: '11.5px' }}>
                   ★ Target R² &gt; 0.75 Active
                 </span>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontSize: '12px' }}>
-                <div style={{ padding: '8px', backgroundColor: '#ffffff', borderRadius: '6px', border: '1px solid var(--border-light)' }}>
+                <div style={{ padding: '8px', backgroundColor: 'var(--paper)', borderRadius: '6px', border: '1px solid var(--border-light)' }}>
                   <div style={{ color: 'var(--text-light)', fontSize: '11px', fontWeight: '600' }}>7 Core Features Only</div>
                   <div style={{ fontWeight: '800', color: 'var(--text-main)', fontSize: '15px' }}>{baseline7Score.toFixed(1)} pts</div>
                   <div style={{ color: 'var(--text-muted)', fontSize: '11px' }}>R² = <strong>0.658</strong> | RMSE <strong>5.33</strong></div>
                 </div>
 
-                <div style={{ padding: '8px', backgroundColor: '#ffffff', borderRadius: '6px', border: '1.5px solid #86efac' }}>
-                  <div style={{ color: '#16a34a', fontSize: '11px', fontWeight: '700' }}>Merged 9 Features</div>
-                  <div style={{ fontWeight: '900', color: '#15803d', fontSize: '15px' }}>{predictedScore.toFixed(1)} pts</div>
-                  <div style={{ color: '#16a34a', fontSize: '11px' }}>R² = <strong>0.755</strong> | RMSE <strong>4.45</strong></div>
+                <div style={{ padding: '8px', backgroundColor: 'var(--paper)', borderRadius: '6px', border: '1.5px solid var(--good-edge)' }}>
+                  <div style={{ color: 'var(--good)', fontSize: '11px', fontWeight: '700' }}>Merged 9 Features</div>
+                  <div style={{ fontWeight: '900', color: 'var(--good-text)', fontSize: '15px' }}>{predictedScore.toFixed(1)} pts</div>
+                  <div style={{ color: 'var(--good)', fontSize: '11px' }}>R² = <strong>0.755</strong> | RMSE <strong>4.45</strong></div>
                 </div>
               </div>
 
-              <div style={{ marginTop: '8px', fontSize: '11px', color: '#15803d', lineHeight: '1.4' }}>
-                ✨ Adding <strong>Meeting Overhead</strong> &amp; <strong>Blocker Delays</strong> explains an extra <strong>+9.7% variance</strong> and reduces error by <strong>16%</strong>!
+              <div style={{ marginTop: '8px', fontSize: '11px', color: 'var(--good-text)', lineHeight: '1.4' }}>
+                Adding <strong>Meeting Overhead</strong> &amp; <strong>Blocker Delays</strong> explains an extra <strong>+9.7% variance</strong> and reduces error by <strong>16%</strong>!
               </div>
             </div>
 
@@ -638,27 +629,27 @@ export default function ProductivityPredictor() {
             <div style={{
               fontSize: '12px',
               fontFamily: 'var(--font-mono)',
-              backgroundColor: '#0f172a',
-              color: '#f8fafc',
+              backgroundColor: 'var(--ink)',
+              color: 'var(--paper)',
               padding: '12px 14px',
               borderRadius: 'var(--radius-sm)',
               lineHeight: '1.6'
             }}>
-              <div style={{ color: '#94a3b8', fontSize: '11px', marginBottom: '4px', fontFamily: 'var(--font-sans)', fontWeight: '700' }}>
-                📐 Multiple Regression Equation Computation (9 Variables):
+              <div style={{ color: 'var(--ink-4)', fontSize: '11px', marginBottom: '4px', fontFamily: 'var(--font-sans)', fontWeight: '700' }}>
+                Multiple Regression Equation Computation (9 Variables):
               </div>
               <div>Score = 66.98 (Intercept)</div>
-              <div style={{ color: '#60a5fa' }}>  + 1.87 * {experience} (Exp) = +{(1.87 * experience).toFixed(1)}</div>
-              <div style={{ color: '#34d399' }}>  + 0.56 * {training} (Train) = +{(0.56 * training).toFixed(1)}</div>
-              <div style={{ color: '#fb923c' }}>  - 4.34 * {complexity} (Cx) = {( -4.34 * complexity ).toFixed(1)}</div>
-              <div style={{ color: '#a78bfa' }}>  + 5.61 * {hasAI ? 1 : 0} (AI) = +{(hasAI ? 5.61 : 0).toFixed(1)}</div>
-              <div style={{ color: '#f87171' }}>  - 1.41 * {rework} (Rework) = {( -1.41 * rework ).toFixed(1)}</div>
-              <div style={{ color: '#f87171' }}>  - 2.75 * {absent} (Absent) = {( -2.75 * absent ).toFixed(1)}</div>
-              <div style={{ color: '#94a3b8' }}>  - 0.03 * {teamSize} (Team) = {( -0.03 * teamSize ).toFixed(2)}</div>
-              <div style={{ color: '#4ade80' }}>  - 0.32 * ({meetingHours}-16) [Meeting Drag] = {meetingImpact >= 0 ? `+${meetingImpact.toFixed(1)}` : meetingImpact.toFixed(1)}</div>
-              <div style={{ color: '#fbbf24' }}>  - 0.45 * ({blockerHours}-10) [Blocker Drag] = {blockerImpact >= 0 ? `+${blockerImpact.toFixed(1)}` : blockerImpact.toFixed(1)}</div>
+              <div style={{ color: 'var(--cobalt)' }}>  + 1.87 * {experience} (Exp) = +{(1.87 * experience).toFixed(1)}</div>
+              <div style={{ color: 'var(--good)' }}>  + 0.56 * {training} (Train) = +{(0.56 * training).toFixed(1)}</div>
+              <div style={{ color: 'var(--warn)' }}>  - 4.34 * {complexity} (Cx) = {( -4.34 * complexity ).toFixed(1)}</div>
+              <div style={{ color: 'var(--cobalt-hover)' }}>  + 5.61 * {hasAI ? 1 : 0} (AI) = +{(hasAI ? 5.61 : 0).toFixed(1)}</div>
+              <div style={{ color: 'var(--danger)' }}>  - 1.41 * {rework} (Rework) = {( -1.41 * rework ).toFixed(1)}</div>
+              <div style={{ color: 'var(--danger)' }}>  - 2.75 * {absent} (Absent) = {( -2.75 * absent ).toFixed(1)}</div>
+              <div style={{ color: 'var(--ink-4)' }}>  - 0.03 * {teamSize} (Team) = {( -0.03 * teamSize ).toFixed(2)}</div>
+              <div style={{ color: 'var(--good)' }}>  - 0.32 * ({meetingHours}-16) [Meeting Drag] = {meetingImpact >= 0 ? `+${meetingImpact.toFixed(1)}` : meetingImpact.toFixed(1)}</div>
+              <div style={{ color: 'var(--warn)' }}>  - 0.45 * ({blockerHours}-10) [Blocker Drag] = {blockerImpact >= 0 ? `+${blockerImpact.toFixed(1)}` : blockerImpact.toFixed(1)}</div>
               
-              <div style={{ borderTop: '1px solid #334155', marginTop: '6px', paddingTop: '4px', color: '#f1f5f9', fontWeight: '700' }}>
+              <div style={{ borderTop: '1px solid var(--ink-2)', marginTop: '6px', paddingTop: '4px', color: 'var(--paper-2)', fontWeight: '700' }}>
                 = {predictedScore.toFixed(1)} {predictedScore >= 100 ? '(Capped at 100.0)' : ''}
               </div>
             </div>

@@ -497,7 +497,7 @@ json.dumps({
           outputImage = parsed.image;
         }
       } else {
-        outputResult = 'Python WebAssembly engine is initializing... Please wait a few seconds and run again.';
+        outputResult = 'Python WebAssembly engine is initializing… Please wait a few seconds and run again.';
       }
     } catch (err) {
       isError = true;
@@ -552,7 +552,7 @@ json.dumps({
     const newCell = {
       id: `cell-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`,
       type,
-      content: type === 'code' ? '# Write Python code here...\n' : '### Notes Section\nDouble click to edit markdown notes.',
+      content: type === 'code' ? '# Write Python code here…\n' : '### Notes Section\nDouble click to edit markdown notes.',
       output: null,
       executionCount: null,
       executionTime: null
@@ -634,8 +634,8 @@ Script executed successfully in WebAssembly sandbox.`;
     return (
       <div style={{
         borderRadius: 'var(--radius-lg)',
-        backgroundColor: '#ffffff',
-        border: '1px solid #d1d5db',
+        backgroundColor: 'var(--paper)',
+        border: '1px solid var(--rule-2)',
         boxShadow: 'var(--shadow-sm)',
         padding: '50px 24px',
         display: 'flex',
@@ -664,8 +664,8 @@ Script executed successfully in WebAssembly sandbox.`;
             width: '100%',
             padding: '44px 32px',
             borderRadius: '16px',
-            border: isDragging ? '2px dashed #f59e0b' : '2px dashed #cbd5e1',
-            backgroundColor: isDragging ? '#fffbeb' : '#f8fafc',
+            border: isDragging ? '2px dashed var(--warn)' : '2px dashed var(--rule-2)',
+            backgroundColor: isDragging ? 'var(--warn-wash)' : 'var(--paper)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -678,22 +678,22 @@ Script executed successfully in WebAssembly sandbox.`;
             width: '60px',
             height: '60px',
             borderRadius: '14px',
-            backgroundColor: '#fef3c7',
-            border: '1px solid #fde68a',
+            backgroundColor: 'var(--warn-wash)',
+            border: '1px solid var(--warn-edge)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             marginBottom: '18px',
             boxShadow: '0 2px 8px rgba(245, 158, 11, 0.2)'
           }}>
-            <UploadCloud size={30} color="#d97706" />
+            <UploadCloud size={30} color="var(--warn)" />
           </div>
 
-          <h2 style={{ fontSize: '19px', fontWeight: '800', color: '#1e293b', margin: '0 0 8px 0' }}>
+          <h2 style={{ fontSize: '19px', fontWeight: '800', color: 'var(--ink)', margin: '0 0 8px 0' }}>
             Upload Notebook File (.ipynb)
           </h2>
 
-          <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.6', margin: '0 0 24px 0', maxWidth: '380px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--ink-3)', lineHeight: '1.6', margin: '0 0 24px 0', maxWidth: '380px' }}>
             Upload your Jupyter or Google Colab <strong>.ipynb</strong> notebook to launch the interactive code runner.
           </p>
 
@@ -704,9 +704,9 @@ Script executed successfully in WebAssembly sandbox.`;
               marginBottom: '18px',
               padding: '10px 14px',
               borderRadius: '8px',
-              backgroundColor: '#fef2f2',
-              border: '1px solid #fecaca',
-              color: '#b91c1c',
+              backgroundColor: 'var(--danger-wash)',
+              border: '1px solid var(--danger-edge)',
+              color: 'var(--danger-text)',
               fontSize: '12px',
               display: 'flex',
               alignItems: 'center',
@@ -728,9 +728,9 @@ Script executed successfully in WebAssembly sandbox.`;
               gap: '10px',
               padding: '14px 28px',
               borderRadius: '10px',
-              backgroundColor: '#f59e0b',
+              backgroundColor: 'var(--warn)',
               border: 'none',
-              color: '#ffffff',
+              color: 'var(--paper)',
               fontSize: '14px',
               fontWeight: '800',
               cursor: 'pointer',
@@ -740,36 +740,36 @@ Script executed successfully in WebAssembly sandbox.`;
             onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-1px)'}
             onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}
           >
-            <UploadCloud size={18} fill="#ffffff" />
+            <UploadCloud size={18} fill="var(--paper)" />
             <span>Upload .ipynb Notebook</span>
           </button>
 
-          <span style={{ fontSize: '12px', color: '#94a3b8', marginTop: '12px' }}>
+          <span style={{ fontSize: '12px', color: 'var(--ink-4)', marginTop: '12px' }}>
             or drag and drop .ipynb file here
           </span>
 
           {/* Discreet Sample Loader & Downloader */}
-          <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid #e2e8f0', width: '100%', display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center' }}>
+          <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--rule)', width: '100%', display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center' }}>
             <button
               onClick={handleLoadSampleNotebook}
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#2563eb',
+                color: 'var(--cobalt)',
                 fontSize: '12px',
                 fontWeight: '700',
                 cursor: 'pointer',
                 textDecoration: 'underline'
               }}
             >
-              Click here to load Employee_Productivity_NumPy_Linear_Regression.ipynb
+              Load the sample notebook
             </button>
             <a
               href={assetUrl('Employee_Productivity_NumPy_Linear_Regression.ipynb')}
               download="Employee_Productivity_NumPy_Linear_Regression.ipynb"
               style={{
                 fontSize: '11px',
-                color: '#64748b',
+                color: 'var(--ink-3)',
                 textDecoration: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -792,8 +792,8 @@ Script executed successfully in WebAssembly sandbox.`;
       display: 'flex',
       flexDirection: 'column',
       borderRadius: 'var(--radius-lg)',
-      backgroundColor: '#ffffff',
-      border: '1px solid #d1d5db',
+      backgroundColor: 'var(--paper)',
+      border: '1px solid var(--rule-2)',
       boxShadow: 'var(--shadow-sm)',
       overflow: 'hidden'
     }}>
@@ -819,8 +819,8 @@ Script executed successfully in WebAssembly sandbox.`;
       {/* ACTIVE NOTEBOOK HEADER BAR                                     */}
       {/* ============================================================== */}
       <div style={{
-        backgroundColor: '#f8fafc',
-        borderBottom: '1px solid #e2e8f0',
+        backgroundColor: 'var(--paper)',
+        borderBottom: '1px solid var(--rule)',
         padding: '10px 14px'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
@@ -830,8 +830,8 @@ Script executed successfully in WebAssembly sandbox.`;
               width: '26px',
               height: '26px',
               borderRadius: '6px',
-              backgroundColor: '#f59e0b',
-              color: '#ffffff',
+              backgroundColor: 'var(--warn)',
+              color: 'var(--paper)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -843,22 +843,22 @@ Script executed successfully in WebAssembly sandbox.`;
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontSize: '13px', fontWeight: '700', color: '#1e293b' }}>
+                <span style={{ fontSize: '13px', fontWeight: '700', color: 'var(--ink)' }}>
                   {notebookName}
                 </span>
                 <span style={{
-                  fontSize: '10px',
-                  backgroundColor: '#dbeafe',
-                  color: '#1d4ed8',
+                  fontSize: '11.5px',
+                  backgroundColor: 'var(--cobalt-wash)',
+                  color: 'var(--cobalt)',
                   padding: '1px 6px',
                   borderRadius: '4px',
                   fontWeight: '700'
                 }}>
                   {cells.length} cells loaded
                 </span>
-                <Cloud size={13} color="#10b981" title="Mounted virtual filesystem ready" />
+                <Cloud size={13} color="var(--good)" title="Mounted virtual filesystem ready" />
               </div>
-              <div style={{ display: 'flex', gap: '10px', fontSize: '11px', color: '#64748b', marginTop: '2px' }}>
+              <div style={{ display: 'flex', gap: '10px', fontSize: '11px', color: 'var(--ink-3)', marginTop: '2px' }}>
                 <span style={{ cursor: 'pointer' }} onClick={() => fileInputRef.current?.click()}>File</span>
                 <span style={{ cursor: 'pointer' }} onClick={() => setShowFilesModal(prev => !prev)}>Dataset</span>
                 <span style={{ cursor: 'pointer' }}>Edit</span>
@@ -872,20 +872,20 @@ Script executed successfully in WebAssembly sandbox.`;
           {/* Runtime & Resource Monitor */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             {/* RAM Meter */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: '#64748b' }}>
-              <Cpu size={12} color="#475569" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--ink-3)' }}>
+              <Cpu size={12} color="var(--ink-2)" />
               <span>RAM</span>
-              <div style={{ width: '36px', height: '6px', backgroundColor: '#e2e8f0', borderRadius: '3px', overflow: 'hidden' }}>
-                <div style={{ width: '24%', height: '100%', backgroundColor: '#3b82f6' }} />
+              <div style={{ width: '36px', height: '6px', backgroundColor: 'var(--rule)', borderRadius: '3px', overflow: 'hidden' }}>
+                <div style={{ width: '24%', height: '100%', backgroundColor: 'var(--cobalt)' }} />
               </div>
             </div>
 
             {/* Disk Meter */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: '#64748b' }}>
-              <HardDrive size={12} color="#475569" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--ink-3)' }}>
+              <HardDrive size={12} color="var(--ink-2)" />
               <span>Disk</span>
-              <div style={{ width: '36px', height: '6px', backgroundColor: '#e2e8f0', borderRadius: '3px', overflow: 'hidden' }}>
-                <div style={{ width: '19%', height: '100%', backgroundColor: '#10b981' }} />
+              <div style={{ width: '36px', height: '6px', backgroundColor: 'var(--rule)', borderRadius: '3px', overflow: 'hidden' }}>
+                <div style={{ width: '19%', height: '100%', backgroundColor: 'var(--good)' }} />
               </div>
             </div>
 
@@ -894,15 +894,15 @@ Script executed successfully in WebAssembly sandbox.`;
               display: 'flex',
               alignItems: 'center',
               gap: '5px',
-              backgroundColor: '#ecfdf5',
-              border: '1px solid #a7f3d0',
+              backgroundColor: 'var(--good-wash)',
+              border: '1px solid var(--good-edge)',
               padding: '3px 8px',
               borderRadius: '12px',
               fontSize: '11px',
               fontWeight: '700',
-              color: '#065f46'
+              color: 'var(--good-text)'
             }}>
-              <div style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#10b981' }} />
+              <div style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: 'var(--good)' }} />
               <span>Connected</span>
             </div>
           </div>
@@ -913,7 +913,7 @@ Script executed successfully in WebAssembly sandbox.`;
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          borderTop: '1px solid #f1f5f9',
+          borderTop: '1px solid var(--paper-2)',
           paddingTop: '6px',
           gap: '8px',
           flexWrap: 'wrap'
@@ -929,16 +929,16 @@ Script executed successfully in WebAssembly sandbox.`;
                 gap: '4px',
                 padding: '5px 10px',
                 borderRadius: '6px',
-                backgroundColor: '#f59e0b',
+                backgroundColor: 'var(--warn)',
                 border: 'none',
-                color: '#ffffff',
+                color: 'var(--paper)',
                 fontSize: '11px',
                 fontWeight: '800',
                 cursor: 'pointer'
               }}
               title="Upload another .ipynb file"
             >
-              <UploadCloud size={12} fill="#ffffff" />
+              <UploadCloud size={12} fill="var(--paper)" />
               <span>Change .ipynb</span>
             </button>
 
@@ -951,9 +951,9 @@ Script executed successfully in WebAssembly sandbox.`;
                 gap: '4px',
                 padding: '5px 10px',
                 borderRadius: '6px',
-                backgroundColor: '#10b981',
+                backgroundColor: 'var(--good)',
                 border: 'none',
-                color: '#ffffff',
+                color: 'var(--paper)',
                 fontSize: '11px',
                 fontWeight: '800',
                 cursor: 'pointer',
@@ -961,7 +961,7 @@ Script executed successfully in WebAssembly sandbox.`;
               }}
               title="Upload any .csv file into the Python virtual filesystem"
             >
-              <Database size={12} fill="#ffffff" />
+              <Database size={12} fill="var(--paper)" />
               <span>Upload CSV</span>
             </button>
 
@@ -974,20 +974,20 @@ Script executed successfully in WebAssembly sandbox.`;
                 gap: '4px',
                 padding: '4px 9px',
                 borderRadius: '6px',
-                backgroundColor: showFilesModal ? '#ecfdf5' : '#ffffff',
-                border: `1px solid ${showFilesModal ? '#10b981' : '#cbd5e1'}`,
+                backgroundColor: showFilesModal ? 'var(--good-wash)' : 'var(--paper)',
+                border: `1px solid ${showFilesModal ? 'var(--good)' : 'var(--rule-2)'}`,
                 fontSize: '11px',
                 fontWeight: '700',
-                color: showFilesModal ? '#047857' : '#334155',
+                color: showFilesModal ? 'var(--good-text)' : 'var(--ink-2)',
                 cursor: 'pointer'
               }}
               title="View all files mounted in Python environment"
             >
-              <FolderOpen size={12} color="#059669" />
+              <FolderOpen size={12} color="var(--good)" />
               <span>Files ({mountedFiles.length})</span>
             </button>
 
-            <div style={{ width: '1px', height: '18px', backgroundColor: '#e2e8f0', margin: '0 2px' }} />
+            <div style={{ width: '1px', height: '18px', backgroundColor: 'var(--rule)', margin: '0 2px' }} />
 
             {/* Run All */}
             <button
@@ -999,9 +999,9 @@ Script executed successfully in WebAssembly sandbox.`;
                 gap: '4px',
                 padding: '5px 11px',
                 borderRadius: '6px',
-                backgroundColor: '#2563eb',
+                backgroundColor: 'var(--cobalt)',
                 border: 'none',
-                color: '#ffffff',
+                color: 'var(--paper)',
                 fontSize: '11px',
                 fontWeight: '700',
                 cursor: 'pointer',
@@ -1009,8 +1009,8 @@ Script executed successfully in WebAssembly sandbox.`;
               }}
               title="Run all code cells sequentially in internal Pyodide engine"
             >
-              <Play size={11} fill="#ffffff" />
-              <span>{isRunAll ? 'Running All...' : 'Run All'}</span>
+              <Play size={11} fill="var(--paper)" />
+              <span>{isRunAll ? 'Running All…' : 'Run All'}</span>
             </button>
 
             {/* Export / Download */}
@@ -1022,11 +1022,11 @@ Script executed successfully in WebAssembly sandbox.`;
                 gap: '4px',
                 padding: '4px 9px',
                 borderRadius: '6px',
-                backgroundColor: '#ffffff',
-                border: '1px solid #cbd5e1',
+                backgroundColor: 'var(--paper)',
+                border: '1px solid var(--rule-2)',
                 fontSize: '11px',
                 fontWeight: '700',
-                color: '#334155',
+                color: 'var(--ink-2)',
                 cursor: 'pointer'
               }}
               title="Download executed notebook as .ipynb file"
@@ -1035,7 +1035,7 @@ Script executed successfully in WebAssembly sandbox.`;
               <span>Export</span>
             </button>
 
-            <div style={{ width: '1px', height: '18px', backgroundColor: '#e2e8f0', margin: '0 2px' }} />
+            <div style={{ width: '1px', height: '18px', backgroundColor: 'var(--rule)', margin: '0 2px' }} />
 
             {/* Add Cell Buttons */}
             <button
@@ -1046,15 +1046,15 @@ Script executed successfully in WebAssembly sandbox.`;
                 gap: '4px',
                 padding: '4px 8px',
                 borderRadius: '6px',
-                backgroundColor: '#ffffff',
-                border: '1px solid #cbd5e1',
+                backgroundColor: 'var(--paper)',
+                border: '1px solid var(--rule-2)',
                 fontSize: '11px',
                 fontWeight: '700',
-                color: '#334155',
+                color: 'var(--ink-2)',
                 cursor: 'pointer'
               }}
             >
-              <Plus size={12} color="#2563eb" />
+              <Plus size={12} color="var(--cobalt)" />
               <span>Code</span>
             </button>
 
@@ -1066,15 +1066,15 @@ Script executed successfully in WebAssembly sandbox.`;
                 gap: '4px',
                 padding: '4px 8px',
                 borderRadius: '6px',
-                backgroundColor: '#ffffff',
-                border: '1px solid #cbd5e1',
+                backgroundColor: 'var(--paper)',
+                border: '1px solid var(--rule-2)',
                 fontSize: '11px',
                 fontWeight: '700',
-                color: '#334155',
+                color: 'var(--ink-2)',
                 cursor: 'pointer'
               }}
             >
-              <Plus size={12} color="#059669" />
+              <Plus size={12} color="var(--good)" />
               <span>Text</span>
             </button>
 
@@ -1087,9 +1087,9 @@ Script executed successfully in WebAssembly sandbox.`;
                 padding: '4px 8px',
                 borderRadius: '6px',
                 backgroundColor: 'transparent',
-                border: '1px solid #e2e8f0',
+                border: '1px solid var(--rule)',
                 fontSize: '11px',
-                color: '#64748b',
+                color: 'var(--ink-3)',
                 cursor: 'pointer'
               }}
               title="Clear all cell outputs"
@@ -1109,7 +1109,7 @@ Script executed successfully in WebAssembly sandbox.`;
               background: 'none',
               border: 'none',
               fontSize: '11px',
-              color: '#dc2626',
+              color: 'var(--danger)',
               fontWeight: '700',
               cursor: 'pointer'
             }}
@@ -1124,25 +1124,25 @@ Script executed successfully in WebAssembly sandbox.`;
         {showFilesModal && (
           <div style={{
             marginTop: '10px',
-            backgroundColor: '#ffffff',
-            border: '1px solid #cbd5e1',
+            backgroundColor: 'var(--paper)',
+            border: '1px solid var(--rule-2)',
             borderRadius: '8px',
             padding: '12px 16px',
             boxShadow: '0 4px 10px rgba(0, 0, 0, 0.05)'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <FolderOpen size={16} color="#059669" />
-                <span style={{ fontSize: '13px', fontWeight: '800', color: '#0f172a' }}>
+                <FolderOpen size={16} color="var(--good)" />
+                <span style={{ fontSize: '13px', fontWeight: '800', color: 'var(--ink)' }}>
                   Virtual Filesystem (/content/)
                 </span>
-                <span style={{ fontSize: '11px', color: '#64748b' }}>
+                <span style={{ fontSize: '11px', color: 'var(--ink-3)' }}>
                   Files directly available to <code>open()</code>, <code>pd.read_csv()</code>, <code>np.loadtxt()</code>
                 </span>
               </div>
               <button
                 onClick={() => setShowFilesModal(false)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b' }}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--ink-3)' }}
               >
                 <X size={15} />
               </button>
@@ -1158,17 +1158,17 @@ Script executed successfully in WebAssembly sandbox.`;
                     justifyContent: 'space-between',
                     padding: '8px 12px',
                     borderRadius: '6px',
-                    backgroundColor: '#f8fafc',
-                    border: '1px solid #e2e8f0'
+                    backgroundColor: 'var(--paper)',
+                    border: '1px solid var(--rule)'
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <FileText size={15} color="#3b82f6" />
-                    <span style={{ fontSize: '12px', fontFamily: 'monospace', fontWeight: '700', color: '#1e293b' }}>
+                    <FileText size={15} color="var(--cobalt)" />
+                    <span style={{ fontSize: '12px', fontFamily: 'monospace', fontWeight: '700', color: 'var(--ink)' }}>
                       {filename}
                     </span>
                     {filename === 'employee_productivity_data.csv' && (
-                      <span style={{ fontSize: '10px', backgroundColor: '#e0f2fe', color: '#0369a1', padding: '1px 6px', borderRadius: '4px', fontWeight: '700' }}>
+                      <span style={{ fontSize: '11.5px', backgroundColor: 'var(--cobalt-wash)', color: 'var(--cobalt-text)', padding: '1px 6px', borderRadius: '4px', fontWeight: '700' }}>
                         Default Masterclass Dataset (6,000 rows)
                       </span>
                     )}
@@ -1191,22 +1191,22 @@ Script executed successfully in WebAssembly sandbox.`;
                       style={{
                         padding: '3px 9px',
                         borderRadius: '5px',
-                        border: '1px solid #cbd5e1',
-                        backgroundColor: '#ffffff',
+                        border: '1px solid var(--rule-2)',
+                        backgroundColor: 'var(--paper)',
                         fontSize: '11px',
                         fontWeight: '700',
-                        color: '#2563eb',
+                        color: 'var(--cobalt)',
                         cursor: 'pointer'
                       }}
                     >
-                      + Insert pd.read_csv Cell
+                      Insert a read_csv cell
                     </button>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div style={{ marginTop: '12px', paddingTop: '10px', borderTop: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+            <div style={{ marginTop: '12px', paddingTop: '10px', borderTop: '1px solid var(--paper-2)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <button
                   onClick={() => csvFileInputRef.current?.click()}
@@ -1216,8 +1216,8 @@ Script executed successfully in WebAssembly sandbox.`;
                     gap: '5px',
                     padding: '6px 12px',
                     borderRadius: '6px',
-                    backgroundColor: '#10b981',
-                    color: '#ffffff',
+                    backgroundColor: 'var(--good)',
+                    color: 'var(--paper)',
                     border: 'none',
                     fontSize: '11px',
                     fontWeight: '800',
@@ -1227,11 +1227,11 @@ Script executed successfully in WebAssembly sandbox.`;
                   <Plus size={13} />
                   <span>Upload Custom CSV</span>
                 </button>
-                <span style={{ fontSize: '11px', color: '#64748b' }}>
+                <span style={{ fontSize: '11px', color: 'var(--ink-3)' }}>
                   Supports .csv, .tsv, .txt
                 </span>
               </div>
-              <span style={{ fontSize: '11px', color: '#94a3b8' }}>
+              <span style={{ fontSize: '11px', color: 'var(--ink-4)' }}>
                 Drag & drop files anywhere onto the notebook to mount automatically
               </span>
             </div>
@@ -1252,7 +1252,7 @@ Script executed successfully in WebAssembly sandbox.`;
         overflowX: 'hidden',
         overflowY: 'auto',
         maxHeight: '850px',
-        backgroundColor: '#f8fafc'
+        backgroundColor: 'var(--paper)'
       }}>
         {cells.map((cell, idx) => {
           const isFocused = activeCellId === cell.id;
@@ -1277,23 +1277,23 @@ Script executed successfully in WebAssembly sandbox.`;
                     display: 'flex',
                     alignItems: 'center',
                     gap: '6px',
-                    backgroundColor: '#ffffff',
+                    backgroundColor: 'var(--paper)',
                     padding: '1px 8px',
                     borderRadius: '10px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid var(--rule-2)',
                     zIndex: 10,
                     boxShadow: '0 2px 4px rgba(0,0,0,0.06)'
                   }}>
                     <button
                       onClick={() => addCell('code', idx)}
-                      style={{ background: 'none', border: 'none', fontSize: '10px', fontWeight: '700', color: '#2563eb', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '2px' }}
+                      style={{ background: 'none', border: 'none', fontSize: '11.5px', fontWeight: '700', color: 'var(--cobalt)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '2px' }}
                     >
                       <Plus size={10} /> Code
                     </button>
-                    <span style={{ color: '#cbd5e1' }}>|</span>
+                    <span style={{ color: 'var(--rule-2)' }}>|</span>
                     <button
                       onClick={() => addCell('text', idx)}
-                      style={{ background: 'none', border: 'none', fontSize: '10px', fontWeight: '700', color: '#059669', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '2px' }}
+                      style={{ background: 'none', border: 'none', fontSize: '11.5px', fontWeight: '700', color: 'var(--good)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '2px' }}
                     >
                       <Plus size={10} /> Text
                     </button>
@@ -1306,8 +1306,8 @@ Script executed successfully in WebAssembly sandbox.`;
                 onClick={() => setActiveCellId(cell.id)}
                 style={{
                   borderRadius: '8px',
-                  border: isFocused ? '2px solid #2563eb' : '1px solid #e2e8f0',
-                  backgroundColor: '#ffffff',
+                  border: isFocused ? '2px solid var(--cobalt)' : '1px solid var(--rule)',
+                  backgroundColor: 'var(--paper)',
                   boxShadow: isFocused ? '0 0 0 3px rgba(37, 99, 235, 0.1)' : '0 1px 2px rgba(0,0,0,0.03)',
                   overflow: 'hidden',
                   transition: 'border 0.15s ease, box-shadow 0.15s ease'
@@ -1319,25 +1319,25 @@ Script executed successfully in WebAssembly sandbox.`;
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   padding: '4px 10px',
-                  backgroundColor: isFocused ? '#eff6ff' : '#f8fafc',
-                  borderBottom: '1px solid #e2e8f0',
+                  backgroundColor: isFocused ? 'var(--cobalt-wash)' : 'var(--paper)',
+                  borderBottom: '1px solid var(--rule)',
                   fontSize: '11px',
-                  color: '#64748b'
+                  color: 'var(--ink-3)'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     {cell.type === 'code' ? (
-                      <span style={{ fontFamily: 'var(--font-mono)', fontWeight: '700', color: '#2563eb' }}>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontWeight: '700', color: 'var(--cobalt)' }}>
                         [{cell.executionCount ? cell.executionCount : ' '}]
                       </span>
                     ) : (
-                      <span style={{ fontWeight: '700', color: '#059669', display: 'flex', alignItems: 'center', gap: '3px' }}>
+                      <span style={{ fontWeight: '700', color: 'var(--good)', display: 'flex', alignItems: 'center', gap: '3px' }}>
                         <FileText size={11} /> Markdown Text
                       </span>
                     )}
 
                     {cell.executionTime && (
-                      <span style={{ fontSize: '10px', color: '#94a3b8' }}>
-                        • Executed in {cell.executionTime}
+                      <span style={{ fontSize: '11.5px', color: 'var(--ink-4)' }}>
+                        Executed in {cell.executionTime}
                       </span>
                     )}
                   </div>
@@ -1347,7 +1347,7 @@ Script executed successfully in WebAssembly sandbox.`;
                     <button
                       onClick={(e) => { e.stopPropagation(); moveCell(idx, -1); }}
                       disabled={idx === 0}
-                      style={{ background: 'none', border: 'none', color: '#64748b', cursor: idx === 0 ? 'default' : 'pointer', opacity: idx === 0 ? 0.3 : 1 }}
+                      style={{ background: 'none', border: 'none', color: 'var(--ink-3)', cursor: idx === 0 ? 'default' : 'pointer', opacity: idx === 0 ? 0.3 : 1 }}
                       title="Move cell up"
                     >
                       <ChevronUp size={14} />
@@ -1356,7 +1356,7 @@ Script executed successfully in WebAssembly sandbox.`;
                     <button
                       onClick={(e) => { e.stopPropagation(); moveCell(idx, 1); }}
                       disabled={idx === cells.length - 1}
-                      style={{ background: 'none', border: 'none', color: '#64748b', cursor: idx === cells.length - 1 ? 'default' : 'pointer', opacity: idx === cells.length - 1 ? 0.3 : 1 }}
+                      style={{ background: 'none', border: 'none', color: 'var(--ink-3)', cursor: idx === cells.length - 1 ? 'default' : 'pointer', opacity: idx === cells.length - 1 ? 0.3 : 1 }}
                       title="Move cell down"
                     >
                       <ChevronDown size={14} />
@@ -1364,15 +1364,15 @@ Script executed successfully in WebAssembly sandbox.`;
 
                     <button
                       onClick={(e) => { e.stopPropagation(); copyCellCode(cell.id, cell.content); }}
-                      style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer' }}
+                      style={{ background: 'none', border: 'none', color: 'var(--ink-3)', cursor: 'pointer' }}
                       title="Copy cell contents"
                     >
-                      {copiedId === cell.id ? <Check size={13} color="#10b981" /> : <Copy size={13} />}
+                      {copiedId === cell.id ? <Check size={13} color="var(--good)" /> : <Copy size={13} />}
                     </button>
 
                     <button
                       onClick={(e) => { e.stopPropagation(); deleteCell(cell.id); }}
-                      style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer' }}
+                      style={{ background: 'none', border: 'none', color: 'var(--danger)', cursor: 'pointer' }}
                       title="Delete cell"
                     >
                       <Trash2 size={13} />
@@ -1389,7 +1389,7 @@ Script executed successfully in WebAssembly sandbox.`;
                       display: 'flex',
                       width: '100%',
                       boxSizing: 'border-box',
-                      backgroundColor: '#ffffff',
+                      backgroundColor: 'var(--paper)',
                       minWidth: 0
                     }}>
                       {/* Colab Circular Play Button in Left Gutter */}
@@ -1400,8 +1400,8 @@ Script executed successfully in WebAssembly sandbox.`;
                         flexDirection: 'column',
                         alignItems: 'center',
                         paddingTop: '10px',
-                        borderRight: '1px solid #e2e8f0',
-                        backgroundColor: '#f8fafc'
+                        borderRight: '1px solid var(--rule)',
+                        backgroundColor: 'var(--paper)'
                       }}>
                         <button
                           onClick={() => executeCell(cell.id)}
@@ -1410,9 +1410,9 @@ Script executed successfully in WebAssembly sandbox.`;
                             width: '28px',
                             height: '28px',
                             borderRadius: '50%',
-                            backgroundColor: isExecuting ? '#fef3c7' : '#ffffff',
-                            border: isExecuting ? '1px solid #fde68a' : '1px solid #cbd5e1',
-                            color: isExecuting ? '#d97706' : '#2563eb',
+                            backgroundColor: isExecuting ? 'var(--warn-wash)' : 'var(--paper)',
+                            border: isExecuting ? '1px solid var(--warn-edge)' : '1px solid var(--rule-2)',
+                            color: isExecuting ? 'var(--warn)' : 'var(--cobalt)',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -1423,14 +1423,14 @@ Script executed successfully in WebAssembly sandbox.`;
                           title="Run cell (Shift+Enter)"
                           onMouseEnter={(e) => {
                             if (!isExecuting) {
-                              e.currentTarget.style.backgroundColor = '#eff6ff';
-                              e.currentTarget.style.borderColor = '#93c5fd';
+                              e.currentTarget.style.backgroundColor = 'var(--cobalt-wash)';
+                              e.currentTarget.style.borderColor = 'var(--cobalt-edge)';
                             }
                           }}
                           onMouseLeave={(e) => {
                             if (!isExecuting) {
-                              e.currentTarget.style.backgroundColor = '#ffffff';
-                              e.currentTarget.style.borderColor = '#cbd5e1';
+                              e.currentTarget.style.backgroundColor = 'var(--paper)';
+                              e.currentTarget.style.borderColor = 'var(--rule-2)';
                             }
                           }}
                         >
@@ -1439,12 +1439,12 @@ Script executed successfully in WebAssembly sandbox.`;
                               width: '12px',
                               height: '12px',
                               borderRadius: '50%',
-                              border: '2px solid #d97706',
+                              border: '2px solid var(--warn)',
                               borderTopColor: 'transparent',
                               animation: 'spin 0.8s linear infinite'
                             }} />
                           ) : (
-                            <Play size={12} fill="#2563eb" color="#2563eb" style={{ marginLeft: '2px' }} />
+                            <Play size={12} fill="var(--cobalt)" color="var(--cobalt)" style={{ marginLeft: '2px' }} />
                           )}
                         </button>
                       </div>
@@ -1468,8 +1468,8 @@ Script executed successfully in WebAssembly sandbox.`;
                           boxSizing: 'border-box',
                           minHeight: Math.min(500, Math.max(75, ((cell.content || '').split('\n').length + 1) * 20)) + 'px',
                           padding: '12px 16px',
-                          backgroundColor: '#ffffff',
-                          color: '#0f172a',
+                          backgroundColor: 'var(--paper)',
+                          color: 'var(--ink)',
                           fontFamily: 'Consolas, Monaco, "Courier New", monospace',
                           fontSize: '13px',
                           lineHeight: '1.55',
@@ -1480,7 +1480,7 @@ Script executed successfully in WebAssembly sandbox.`;
                           wordBreak: 'break-word',
                           overflowWrap: 'anywhere',
                           overflowX: 'hidden',
-                          caretColor: '#2563eb'
+                          caretColor: 'var(--cobalt)'
                         }}
                       />
                     </div>
@@ -1488,8 +1488,8 @@ Script executed successfully in WebAssembly sandbox.`;
                     {/* Cell Output Container */}
                     {(cell.output || cell.image) && (
                       <div style={{
-                        borderTop: '1px solid #e2e8f0',
-                        backgroundColor: cell.isError ? '#fff5f5' : '#f8fafc',
+                        borderTop: '1px solid var(--rule)',
+                        backgroundColor: cell.isError ? 'var(--danger-wash)' : 'var(--paper)',
                         padding: '12px 16px',
                         width: '100%',
                         boxSizing: 'border-box',
@@ -1499,9 +1499,9 @@ Script executed successfully in WebAssembly sandbox.`;
                       }}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
                           <span style={{
-                            fontSize: '10.5px',
+                            fontSize: '11.5px',
                             fontWeight: '700',
-                            color: cell.isError ? '#dc2626' : '#059669',
+                            color: cell.isError ? 'var(--danger)' : 'var(--good)',
                             display: 'flex',
                             alignItems: 'center',
                             gap: '4px'
@@ -1514,7 +1514,7 @@ Script executed successfully in WebAssembly sandbox.`;
                             onClick={() => {
                               setCells(prev => prev.map(c => c.id === cell.id ? { ...c, output: null, image: null } : c));
                             }}
-                            style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: '0 2px' }}
+                            style={{ background: 'none', border: 'none', color: 'var(--ink-4)', cursor: 'pointer', padding: '0 2px' }}
                             title="Clear cell output"
                           >
                             <X size={13} />
@@ -1526,7 +1526,7 @@ Script executed successfully in WebAssembly sandbox.`;
                             <img
                               src={`data:image/png;base64,${cell.image}`}
                               alt="Matplotlib Chart"
-                              style={{ maxWidth: '100%', borderRadius: '6px', border: '1px solid #e2e8f0', backgroundColor: '#ffffff' }}
+                              style={{ maxWidth: '100%', borderRadius: '6px', border: '1px solid var(--rule)', backgroundColor: 'var(--paper)' }}
                             />
                           </div>
                         )}
@@ -1534,7 +1534,7 @@ Script executed successfully in WebAssembly sandbox.`;
                         {cell.output && (
                           <pre style={{
                             margin: 0,
-                            color: cell.isError ? '#991b1b' : '#0f172a',
+                            color: cell.isError ? 'var(--danger-text)' : 'var(--ink)',
                             whiteSpace: 'pre-wrap',
                             wordBreak: 'break-word',
                             overflowWrap: 'anywhere',
@@ -1564,14 +1564,14 @@ Script executed successfully in WebAssembly sandbox.`;
                         minHeight: Math.min(300, Math.max(65, ((cell.content || '').split('\n').length + 1) * 20)) + 'px',
                         padding: '10px 12px',
                         borderRadius: '6px',
-                        border: '1px solid #cbd5e1',
-                        backgroundColor: '#ffffff',
+                        border: '1px solid var(--rule-2)',
+                        backgroundColor: 'var(--paper)',
                         fontFamily: 'inherit',
                         fontSize: '13px',
                         lineHeight: '1.5',
                         outline: 'none',
                         resize: 'vertical',
-                        color: '#0f172a',
+                        color: 'var(--ink)',
                         whiteSpace: 'pre-wrap',
                         wordBreak: 'break-word',
                         overflowWrap: 'anywhere',
@@ -1595,17 +1595,17 @@ Script executed successfully in WebAssembly sandbox.`;
               gap: '5px',
               padding: '6px 14px',
               borderRadius: '20px',
-              backgroundColor: '#fef3c7',
-              border: '1px solid #fde68a',
+              backgroundColor: 'var(--warn-wash)',
+              border: '1px solid var(--warn-edge)',
               fontSize: '11px',
               fontWeight: '700',
-              color: '#92400e',
+              color: 'var(--warn-text)',
               cursor: 'pointer',
               boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
             }}
           >
             <UploadCloud size={13} />
-            <span>Upload Another .ipynb Notebook</span>
+            <span>Upload another notebook</span>
           </button>
 
           <button
@@ -1616,11 +1616,11 @@ Script executed successfully in WebAssembly sandbox.`;
               gap: '4px',
               padding: '6px 12px',
               borderRadius: '20px',
-              backgroundColor: '#ffffff',
-              border: '1px solid #cbd5e1',
+              backgroundColor: 'var(--paper)',
+              border: '1px solid var(--rule-2)',
               fontSize: '11px',
               fontWeight: '700',
-              color: '#2563eb',
+              color: 'var(--cobalt)',
               cursor: 'pointer',
               boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
             }}
@@ -1637,11 +1637,11 @@ Script executed successfully in WebAssembly sandbox.`;
               gap: '4px',
               padding: '6px 12px',
               borderRadius: '20px',
-              backgroundColor: '#ffffff',
-              border: '1px solid #cbd5e1',
+              backgroundColor: 'var(--paper)',
+              border: '1px solid var(--rule-2)',
               fontSize: '11px',
               fontWeight: '700',
-              color: '#059669',
+              color: 'var(--good)',
               cursor: 'pointer',
               boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
             }}
@@ -1659,9 +1659,9 @@ Script executed successfully in WebAssembly sandbox.`;
           bottom: '24px',
           right: '24px',
           zIndex: 9999,
-          backgroundColor: fileToast.type === 'error' ? '#fef2f2' : '#ecfdf5',
-          border: `1px solid ${fileToast.type === 'error' ? '#fecaca' : '#a7f3d0'}`,
-          color: fileToast.type === 'error' ? '#991b1b' : '#065f46',
+          backgroundColor: fileToast.type === 'error' ? 'var(--danger-wash)' : 'var(--good-wash)',
+          border: `1px solid ${fileToast.type === 'error' ? 'var(--danger-edge)' : 'var(--good-edge)'}`,
+          color: fileToast.type === 'error' ? 'var(--danger-text)' : 'var(--good-text)',
           padding: '10px 16px',
           borderRadius: '8px',
           boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1)',

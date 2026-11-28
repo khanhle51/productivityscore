@@ -42,7 +42,7 @@ export default function InteractiveQuestionCard({
         particleCount: 50,
         spread: 60,
         origin: { y: 0.8 },
-        colors: ['#1d4ed8', '#059669', '#ea580c']
+        colors: ['var(--cobalt)', 'var(--good)', 'var(--warn)']
       });
     }
 
@@ -53,7 +53,7 @@ export default function InteractiveQuestionCard({
 
   return (
     <div style={{
-      backgroundColor: '#ffffff',
+      backgroundColor: 'var(--paper)',
       border: '1px solid var(--border-light)',
       borderRadius: 'var(--radius-lg)',
       padding: '24px',
@@ -158,7 +158,7 @@ export default function InteractiveQuestionCard({
                   fontSize: '12px',
                   fontWeight: '700',
                   backgroundColor: isSelected ? 'var(--primary-blue)' : 'var(--bg-card-subtle)',
-                  color: isSelected ? '#ffffff' : 'var(--text-muted)'
+                  color: isSelected ? 'var(--paper)' : 'var(--text-muted)'
                 }}>
                   {opt.id}
                 </span>
@@ -236,7 +236,7 @@ export default function InteractiveQuestionCard({
           </p>
           {(item.context || item.workplaceContext || item.cricketContext) && (
             <p style={{ color: 'var(--text-light)', marginTop: '6px', fontStyle: 'italic' }}>
-              💡 Workplace Context: {item.context || item.workplaceContext || item.cricketContext}
+              Workplace Context: {item.context || item.workplaceContext || item.cricketContext}
             </p>
           )}
         </div>
