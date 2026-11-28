@@ -16,8 +16,10 @@ import {
 } from 'lucide-react';
 import { SLIDES, ASSIGNMENTS } from '../data/courseData';
 import InteractiveQuestionCard from './InteractiveQuestionCard';
+import { useI18n } from '../lib/useI18n';
 
 export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
+  const { t } = useI18n();
   // If initialSlideIndex is provided, default to that slide index (0 to 22), otherwise 'all'
   const [selectedSlide, setSelectedSlide] = useState(
     initialSlideIndex !== undefined && initialSlideIndex !== null ? String(initialSlideIndex) : 'all'
@@ -136,13 +138,13 @@ export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
         }}>
           <div>
             <div style={{ fontSize: '12.5px', fontWeight: '500', color: 'var(--ink-3)' }}>
-              Mastery Score
+              {t('quiz.mastery')}
             </div>
             <div style={{ fontSize: '22px', fontWeight: '800', color: 'var(--cobalt)', lineHeight: '1.2' }}>
-              {correctCount} / {answeredCount} <span style={{ fontSize: '13px', fontWeight: '600', color: 'var(--ink-3)' }}>Correct</span>
+              {correctCount} / {answeredCount} <span style={{ fontSize: '13px', fontWeight: '600', color: 'var(--ink-3)' }}>{t('quiz.correct')}</span>
             </div>
             <div style={{ fontSize: '11px', color: 'var(--good)', fontWeight: '600' }}>
-              {scorePercent}% Accuracy ({answeredCount} answered)
+              {t('quiz.accuracy', { percent: scorePercent, answered: answeredCount })}
             </div>
           </div>
 
@@ -206,7 +208,7 @@ export default function QuizPollHub({ facilitatorMode, initialSlideIndex }) {
               className={`btn btn-sm ${activeTypeFilter === 'assignments' ? 'btn-primary' : 'btn-outline'}`}
               style={{ padding: '4px 12px', fontSize: '12px' }}
             >
-              <Award size={13} /> Assignments, 100 marks
+              <Award size={13} /> {t('quiz.assignments')}
             </button>
           </div>
 

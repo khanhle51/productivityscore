@@ -11,11 +11,13 @@ import {
   BarChart3,
   Maximize2
 } from 'lucide-react';
+import { useI18n } from '../lib/useI18n';
 import { SLIDES, QUIZZES, POLLS } from '../data/courseData';
 import InteractiveQuestionCard from './InteractiveQuestionCard';
 import SlideVisual from './SlideVisuals';
 
 export default function SlideDeck({ facilitatorMode }) {
+  const { t } = useI18n();
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const [copiedCode, setCopiedCode] = useState(false);
   const [showSpeakerNotes, setShowSpeakerNotes] = useState(false);
@@ -113,7 +115,7 @@ export default function SlideDeck({ facilitatorMode }) {
             }}
           >
             <BookOpen size={14} />
-            <span>Talking points</span>
+            <span>{t('classroom.talkingPoints')}</span>
           </button>
 
           <button
@@ -242,7 +244,7 @@ export default function SlideDeck({ facilitatorMode }) {
                       fontSize: '12px',
                       fontWeight: '600'
                     }}>
-                      <span>Python / NumPy Code</span>
+                      <span>{t('classroom.codeHeading')}</span>
                       <button
                         onClick={() => handleCopyCode(block.code)}
                         style={{
@@ -375,8 +377,8 @@ export default function SlideDeck({ facilitatorMode }) {
         color: 'var(--text-light)',
         fontSize: '12px'
       }}>
-        <span>Left and right arrow keys move between slides</span>
-        <span>NumPy basics and linear regression</span>
+        <span>{t('classroom.keys')}</span>
+        <span>{t('app.tagline')}</span>
       </div>
     </div>
   );

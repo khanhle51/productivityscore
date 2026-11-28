@@ -14,8 +14,10 @@ import {
 } from 'lucide-react';
 import { SLIDES, CODE_TEMPLATES } from '../data/courseData';
 import SlideVisual from './SlideVisuals';
+import { useI18n } from '../lib/useI18n';
 
 export default function ClassroomWorkspace({ facilitatorMode, onNavigateToQuizzes, onNavigateToNotebook }) {
+  const { t } = useI18n();
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const [showFacilitatorNotes, setShowFacilitatorNotes] = useState(false);
   const [copiedCodeIdx, setCopiedCodeIdx] = useState(null);
@@ -57,8 +59,8 @@ export default function ClassroomWorkspace({ facilitatorMode, onNavigateToQuizze
                 <span className={`badge ${currentSlide.badgeColor === 'orange' ? 'badge-orange' : currentSlide.badgeColor === 'green' ? 'badge-green' : 'badge-blue'}`}>
                   {currentSlide.badge}
                 </span>
-                <span style={{ fontSize: '12px', fontWeight: '700', color: 'var(--text-light)' }}>
-                  Slide {currentSlideIndex + 1} of {totalSlides}
+                <span className="slide-counter">
+                  {t('classroom.slideOf', { index: currentSlideIndex + 1, total: totalSlides })}
                 </span>
               </div>
 
@@ -98,7 +100,7 @@ export default function ClassroomWorkspace({ facilitatorMode, onNavigateToQuizze
                     cursor: 'pointer',
                     transition: 'all 0.15s ease'
                   }}
-                  title={`Slide ${idx + 1}: ${s.title}`}
+                  title={t('classroom.jump', { index: idx + 1, title: s.title })}
                 />
               ))}
             </div>
@@ -245,7 +247,7 @@ export default function ClassroomWorkspace({ facilitatorMode, onNavigateToQuizze
                               borderColor: copiedCodeIdx === idx ? 'var(--good)' : 'rgba(255,255,255,0.2)',
                               color: copiedCodeIdx === idx ? 'var(--good)' : 'var(--rule)'
                             }}
-                            title="Copy Python code to clipboard"
+                            title={t('classroom.copyCode')}
                           >
                             {copiedCodeIdx === idx ? (
                               <>
@@ -302,7 +304,7 @@ export default function ClassroomWorkspace({ facilitatorMode, onNavigateToQuizze
                   }}
                 >
                   <BookOpen size={13} />
-                  <span>{showFacilitatorNotes || facilitatorMode ? 'Hide Facilitator Guide' : 'Show Facilitator Delivery Guide'}</span>
+                  <span>{showFacilitatorNotes || facilitatorMode ? t('classroom.hideGuide') : t('classroom.showGuide')}</span>
                 </button>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -322,10 +324,15 @@ export default function ClassroomWorkspace({ facilitatorMode, onNavigateToQuizze
                         alignItems: 'center',
                         gap: '5px'
                       }}
-                      title="Open interactive quizzes & polls for this slide in the Quiz & Polls tab"
+                      title={t('classroom.quizHint')}
                     >
                       <HelpCircle size={13} />
-                      <span>Take Slide {currentSlideIndex + 1} Quiz ({currentSlide.curatedQuestions?.length || 5})</span>
+                      <span>
+                        {t('classroom.quizCta', {
+                          index: currentSlideIndex + 1,
+                          count: currentSlide.curatedQuestions?.length || 5
+                        })}
+                      </span>
                     </button>
                   )}
                   {onNavigateToNotebook && (
@@ -344,14 +351,14 @@ export default function ClassroomWorkspace({ facilitatorMode, onNavigateToQuizze
                         alignItems: 'center',
                         gap: '5px'
                       }}
-                      title="Open dedicated Notebook Runner tab"
+                      title={t('classroom.notebookHint')}
                     >
                       <Terminal size={13} color="var(--warn)" />
-                      <span>Open in Notebook Runner</span>
+                      <span>{t('classroom.notebookCta')}</span>
                     </button>
                   )}
                   <span style={{ fontSize: '11px', color: 'var(--text-light)' }}>
-                    Use keyboard ← / → to switch slides
+                    {t('classroom.keys')}
                   </span>
                 </div>
               </div>
@@ -367,7 +374,7 @@ export default function ClassroomWorkspace({ facilitatorMode, onNavigateToQuizze
                   color: 'var(--warn-text)',
                   lineHeight: '1.5'
                 }}>
-                  <strong>Facilitator Talking Points:</strong> {currentSlide.facilitatorNotes}
+                  <strong>{t('classroom.talkingPoints')}:</strong> {currentSlide.facilitatorNotes}
                 </div>
               )}
             </div>

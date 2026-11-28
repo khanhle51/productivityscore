@@ -1,7 +1,10 @@
 import React from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { LanguageContext } from '../lib/i18nCore';
 
 export default class ErrorBoundary extends React.Component {
+  static contextType = LanguageContext;
+
   constructor(props) {
     super(props);
     this.state = { hasError: false, error: null };
@@ -39,10 +42,12 @@ export default class ErrorBoundary extends React.Component {
             <AlertTriangle size={32} />
           </div>
           <h2 style={{ fontSize: '20px', fontWeight: '800', color: 'var(--text-main)', marginBottom: '8px' }}>
-            Something went wrong rendering this slide
+            {(this.context && this.context.t('error.title')) || 'Something went wrong rendering this slide'}
           </h2>
           <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginBottom: '20px' }}>
-            {this.state.error?.message || 'An unexpected error occurred.'}
+            {this.state.error?.message ||
+              (this.context && this.context.t('error.fallback')) ||
+              'An unexpected error occurred.'}
           </p>
           <button
             onClick={() => {
@@ -53,7 +58,7 @@ export default class ErrorBoundary extends React.Component {
             style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
           >
             <RefreshCw size={16} />
-            <span>Reload Slide</span>
+            <span>{(this.context && this.context.t('error.reload')) || 'Reload slide'}</span>
           </button>
         </div>
       );

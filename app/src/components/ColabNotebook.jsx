@@ -31,6 +31,7 @@ import { CODE_TEMPLATES } from '../data/courseData';
 import { assetUrl } from '../lib/assetUrl';
 
 export default function ColabNotebook({ pyodideRef, pyodideStatus, onInsertCodeRef }) {
+  const { t } = useI18n();
   // Initially null/false: The live code editor is NOT available until a notebook file is uploaded!
   const [notebookLoaded, setNotebookLoaded] = useState(false);
   const [notebookName, setNotebookName] = useState('');
@@ -181,7 +182,7 @@ export default function ColabNotebook({ pyodideRef, pyodideStatus, onInsertCodeR
           setTimeout(() => setFileToast(null), 5000);
         }
       } else {
-        setFileToast({ type: 'error', message: 'Python engine is still initializing. Please wait a moment.' });
+        setFileToast({ type: 'error', message: t('engine.wait') });
         setTimeout(() => setFileToast(null), 4000);
       }
     };
@@ -416,6 +417,7 @@ export default function ColabNotebook({ pyodideRef, pyodideStatus, onInsertCodeR
         py.globals.set('_cell_code_input', preprocessedCode);
         const jsonStr = await py.runPythonAsync(`
 import sys, io, traceback, json, base64, types
+import { useI18n } from '../lib/useI18n';
 
 _out_io = io.StringIO()
 _err_io = io.StringIO()
@@ -762,7 +764,7 @@ Script executed successfully in WebAssembly sandbox.`;
                 textDecoration: 'underline'
               }}
             >
-              Load the sample notebook
+              {t('notebook.loadSample')}
             </button>
             <a
               href={assetUrl('Employee_Productivity_NumPy_Linear_Regression.ipynb')}
@@ -1199,7 +1201,7 @@ Script executed successfully in WebAssembly sandbox.`;
                         cursor: 'pointer'
                       }}
                     >
-                      Insert a read_csv cell
+                      {t('notebook.insertCell')}
                     </button>
                   </div>
                 </div>
@@ -1605,7 +1607,7 @@ Script executed successfully in WebAssembly sandbox.`;
             }}
           >
             <UploadCloud size={13} />
-            <span>Upload another notebook</span>
+            <span>{t('notebook.uploadAnother')}</span>
           </button>
 
           <button
