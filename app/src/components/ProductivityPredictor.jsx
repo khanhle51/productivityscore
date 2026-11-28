@@ -11,8 +11,10 @@ import {
   Layers
 } from 'lucide-react';
 import modelData from '../data/employee_models_data.json';
+import { useI18n } from '../lib/useI18n';
 
 export default function ProductivityPredictor() {
+  const { t } = useI18n();
   // 9 Total Features (7 Baseline + 2 Operational Domain Friction)
   const [experience, setExperience] = useState(4.0);
   const [training, setTraining] = useState(8.0);
@@ -182,20 +184,20 @@ export default function ProductivityPredictor() {
           border: '1px solid var(--rule)'
         }}>
           <div>
-            <div className="label">R² on held-out months</div>
+            <div className="label">{t('predictor.r2Label')}</div>
             <div className="stat-value tabular">
               0.755{' '}
-              <span className="stat-note">past the 0.75 target</span>
+              <span className="stat-note">{t('predictor.r2Note')}</span>
             </div>
           </div>
 
           <div style={{ width: '1px', height: '36px', backgroundColor: 'var(--border-medium)' }} />
 
           <div>
-            <div className="label">RMSE, held-out months</div>
+            <div className="label">{t('predictor.rmseLabel')}</div>
             <div className="stat-value tabular">
               4.45{' '}
-              <span className="stat-note">against a 9.1 baseline</span>
+              <span className="stat-note">{t('predictor.rmseNote')}</span>
             </div>
           </div>
         </div>

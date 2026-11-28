@@ -747,3 +747,80 @@ code, pre, kbd, samp {
   color: var(--ink-3);
   margin-top: var(--space-3xs);
 }
+
+/* ==========================================================================
+   Language toggle: a two-option segmented control, body face, no caps
+   ========================================================================== */
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  padding: var(--space-3xs);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius-md);
+  background: var(--paper-2);
+  flex-shrink: 0;
+}
+
+.lang-option {
+  min-height: 24px;
+  padding: var(--space-3xs) var(--space-xs);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-3);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-option:hover {
+  color: var(--ink);
+  background: var(--paper-3);
+}
+
+.lang-option.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.lang-option:active {
+  transform: translateY(1px);
+}
+
+/* A quiet note when the interface language and the lesson content differ */
+.content-lang-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-2xs) var(--space-lg);
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-3);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+}
+
+.content-lang-note button {
+  border: 0;
+  background: transparent;
+  color: var(--cobalt-text);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.content-lang-note button:hover {
+  color: var(--cobalt-hover);
+}
+
+@media (max-width: 60rem) {
+  .lang-toggle { padding: 1px; }
+  .lang-option { padding: var(--space-3xs) var(--space-2xs); }
+}

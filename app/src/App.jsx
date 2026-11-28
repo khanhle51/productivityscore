@@ -6,16 +6,20 @@ import ProductivityPredictor from './components/ProductivityPredictor';
 import QuizPollHub from './components/QuizPollHub';
 import ErrorBoundary from './components/ErrorBoundary';
 import { assetUrl } from './lib/assetUrl';
+import { useI18n } from './lib/useI18n';
 import { Database } from 'lucide-react';
 
 export default function App() {
+  const { t, lang } = useI18n();
   const [activeTab, setActiveTab] = useState('classroom');
   const [facilitatorMode, setFacilitatorMode] = useState(false);
   const [selectedQuizSlide, setSelectedQuizSlide] = useState(null);
 
   // Global Pyodide WebAssembly Instance (Loads once & mounts CSV)
   const pyodideRef = useRef(null);
-  const [pyodideStatus, setPyodideStatus] = useState('Initializing Python Engine...');
+  const [pyodideStatusKey, setPyodideStatusKey] = useState('engine.initializing');
+  const [pyodidePackage, setPyodidePackage] = useState('');
+  const pyodideStatus = t(pyodideStatusKey, { pkg: pyodidePackage });
   const [pyodideReady, setPyodideReady] = useState(false);
 
   useEffect(() => {
@@ -28,15 +32,16 @@ export default function App() {
         }
 
         try {
-          setPyodideStatus('Loading Pyodide WebAssembly...');
+          setPyodideStatusKey('engine.loadingPyodide');
           const py = await window.loadPyodide({
             indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'
           });
-          setPyodideStatus('Loading NumPy, Scikit-Learn, Matplotlib & Pandas...');
+          setPyodideStatusKey('engine.loadingPackages');
           const corePackages = ['numpy', 'scikit-learn', 'matplotlib', 'pandas'];
           for (const pkg of corePackages) {
             try {
-              setPyodideStatus(`Loading ${pkg}...`);
+              setPyodidePackage(pkg);
+              setPyodideStatusKey('engine.loadingPackage');
               await py.loadPackage(pkg);
             } catch (pkgErr) {
               console.warn(`Notice while loading ${pkg}:`, pkgErr);
@@ -82,18 +87,18 @@ except Exception:
           pyodideRef.current = py;
           if (isMounted) {
             setPyodideReady(true);
-            setPyodideStatus('NumPy, Scikit-Learn & Matplotlib Engine Ready');
+            setPyodideStatusKey('engine.ready');
           }
         } catch (err) {
           if (isMounted) {
             setPyodideReady(true);
-            setPyodideStatus('Client Simulation Engine Ready');
+            setPyodideStatusKey('engine.fallback');
           }
         }
       } catch (err) {
         if (isMounted) {
           setPyodideReady(true);
-          setPyodideStatus('Client Simulation Engine Ready');
+          setPyodideStatusKey('engine.fallback');
         }
       }
     }
@@ -103,7 +108,7 @@ except Exception:
 
   return (
     <div className="app-shell">
-      <a href="#main" className="skip-link">Skip to content</a>
+      <a href="#main" className="skip-link">{t('app.skip')}</a>
 
       <Navbar
         activeTab={activeTab}
@@ -115,9 +120,13 @@ except Exception:
       {facilitatorMode && (
         <div className="facilitator-band" role="status">
           <span className="facilitator-band-mark" aria-hidden="true" />
-          <span>
-            Facilitator mode is on. Answers, statistical rankings and classroom talking points are visible.
-          </span>
+          <span>{t('banner.facilitator')}</span>
+        </div>
+      )}
+
+      {lang === 'vi' && (
+        <div className="content-lang-note" role="note">
+          <span>{t('banner.contentEnglish')}</span>
         </div>
       )}
 
@@ -161,30 +170,27 @@ except Exception:
           <div className="footer-block">
             <span className="label footer-label">
               <Database size={12} aria-hidden="true" style={{ marginRight: '6px', verticalAlign: '-1px' }} />
-              dataset
+              {t('footer.datasetLabel')}
             </span>
-            <p>
-              6,000 employee-months across 9 permanent features, 5,838 complete records.
-              Benchmark capacity 160 tasks a month, scored 100.
-            </p>
+            <p>{t('footer.datasetBody')}</p>
           </div>
 
           <dl className="footer-facts">
             <div>
-              <dt>Engine</dt>
-              <dd>Pyodide, in browser</dd>
+              <dt>{t('footer.engine')}</dt>
+              <dd>{t('footer.engineValue')}</dd>
             </div>
             <div>
-              <dt>Model</dt>
-              <dd>Linear regression</dd>
+              <dt>{t('footer.model')}</dt>
+              <dd>{t('footer.modelValue')}</dd>
             </div>
             <div>
-              <dt>Pyodide</dt>
+              <dt>{t('footer.pyodide')}</dt>
               <dd
                 className="tabular"
                 title={pyodideReady ? 'Python engine loaded' : 'Python engine loading'}
               >
-                {pyodideReady ? 'ready' : 'loading'}
+                {pyodideReady ? t('footer.ready') : t('footer.loading')}
               </dd>
             </div>
           </dl>
