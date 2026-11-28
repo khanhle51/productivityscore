@@ -20,7 +20,8 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
+# Only virtualenv-style lib/ at the repo root, never app/src/lib
+/lib/
 lib64/
 parts/
 sdist/
