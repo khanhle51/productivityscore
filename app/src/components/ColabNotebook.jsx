@@ -28,6 +28,7 @@ import {
   Layers
 } from 'lucide-react';
 import { CODE_TEMPLATES } from '../data/courseData';
+import { assetUrl } from '../lib/assetUrl';
 
 export default function ColabNotebook({ pyodideRef, pyodideStatus, onInsertCodeRef }) {
   // Initially null/false: The live code editor is NOT available until a notebook file is uploaded!
@@ -219,7 +220,7 @@ export default function ColabNotebook({ pyodideRef, pyodideStatus, onInsertCodeR
   // Load sample masterclass .ipynb
   const handleLoadSampleNotebook = async () => {
     try {
-      const resp = await fetch('/Employee_Productivity_NumPy_Linear_Regression.ipynb');
+      const resp = await fetch(assetUrl('Employee_Productivity_NumPy_Linear_Regression.ipynb'));
       if (resp.ok) {
         const json = await resp.json();
         processNotebookJSON(json, 'Employee_Productivity_NumPy_Linear_Regression.ipynb');
@@ -764,7 +765,7 @@ Script executed successfully in WebAssembly sandbox.`;
               Click here to load Employee_Productivity_NumPy_Linear_Regression.ipynb
             </button>
             <a
-              href="/Employee_Productivity_NumPy_Linear_Regression.ipynb"
+              href={assetUrl('Employee_Productivity_NumPy_Linear_Regression.ipynb')}
               download="Employee_Productivity_NumPy_Linear_Regression.ipynb"
               style={{
                 fontSize: '11px',

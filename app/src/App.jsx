@@ -5,6 +5,7 @@ import ColabNotebook from './components/ColabNotebook';
 import ProductivityPredictor from './components/ProductivityPredictor';
 import QuizPollHub from './components/QuizPollHub';
 import ErrorBoundary from './components/ErrorBoundary';
+import { assetUrl } from './lib/assetUrl';
 import { Sparkles, Database } from 'lucide-react';
 
 export default function App() {
@@ -75,7 +76,7 @@ except Exception:
 
           // Mount dataset
           try {
-            const resp = await fetch('/employee_productivity_data.csv');
+            const resp = await fetch(assetUrl('employee_productivity_data.csv'));
             if (resp.ok) {
               const csvText = await resp.text();
               py.FS.writeFile('employee_productivity_data.csv', csvText);
